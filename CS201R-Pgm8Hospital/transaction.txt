@@ -1,0 +1,26 @@
+Patient added: Bernie Sanders, SSN: 002 to clinic HC
+Patient added: Bugs Bunny, SSN: 003 to clinic PSC
+Patient added: Johnny Depp, SSN: 004 to clinic PC
+Patient added: Lady Gaga, SSN: 005 to clinic PC
+Patient added: Beyonce Knowles, SSN: 006 to clinic PSC
+Patient added: Sean Connery, SSN: 007 to clinic HC
+Invalid clinic: ERR, Patient: Lady Gaga, SSN: 999
+Patient added: Britney Spears, SSN: 021 to clinic PSC
+Patient added: Spongebob Squarepants, SSN: 008 to clinic HC
+Patient added: Betty Boop, SSN: 009 to clinic HC
+Patient added: Jackie Chan, SSN: 010 to clinic PC
+Patient added: Mariah Carey, SSN: 011 to clinic PC
+Patient added: Brad Pitt, SSN: 012 to clinic PC
+Patient added: Will Smith, SSN: 013 to clinic PC
+Invalid SSN: ERR, Patient: Popeye 
+Patient added: Pink Panther, SSN: 014 to clinic HC
+Patient added: Charlie Brown, SSN: 015 to clinic PSC
+Patient added: Drake , SSN: 016 to clinic PSC
+Patient added: Ariana Grande, SSN: 016 to clinic PC
+Patient added: Jennifer Lopez, SSN: 017 to clinic HC
+Patient added: Justin Bieber, SSN: 018 to clinic PC
+Patient added: Donald Duck, SSN: 019 to clinic HC
+Patient added: Rihanna , SSN: 020 to clinic PSC
+Patient added: Scooby Doo, SSN: 111 to clinic PC
+Patient added: Velma Dinkey, SSN: 222 to clinic PC
+Clinic full, cannot add patient: Patrick Star, SSN: 434 to clinic PC
