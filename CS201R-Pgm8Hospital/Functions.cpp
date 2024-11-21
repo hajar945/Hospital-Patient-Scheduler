@@ -110,6 +110,14 @@ void menu2(const std::string& clinicName) {
 
         std::cin >> choice;
 
+        // Ensure valid input
+        if (std::cin.fail()) {
+            std::cin.clear(); // Clear error state
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Discard invalid input
+            std::cout << "Invalid input. Please enter a number between 1 and 6.\n";
+            continue; // Restart the loop
+        }
+
         switch (choice) {
         case 1: {
             string firstName, lastName, SSN;
@@ -162,33 +170,42 @@ void menu2(const std::string& clinicName) {
             // Implement cancel functionality here
             break;
         case 5: {
-                std::cout << "\nListing patients in the " << clinicName << " waiting room." << std::endl;
-                if (patients.empty()) {
-                    std::cout << "No patients in the queue!" << std::endl;
-                }
-                else // Print the header
-                    std::cout << std::left
-                    << std::setw(30) << "CLINIC"
-                    << std::setw(15) << "FIRST NAME"
-                    << std::setw(15) << "LAST NAME"
-                    << std::setw(10) << "SSN"
-                    << std::setw(10) << "STATUS"  // Added STATUS column
-                    << std::endl;
+            std::cout << "\nListing patients in the " << clinicName << " waiting room." << std::endl;
 
-                std::cout << std::string(80, '-') << std::endl;  // Adjust separator length
+            // Filter patients by the clinic name
+            bool hasPatients = false;
 
-                // Iterate through the patients vector and print their details
-                for (const auto& patient : patients) {
+            // Print the header
+            std::cout << std::left
+                << std::setw(30) << "CLINIC"
+                << std::setw(15) << "FIRST NAME"
+                << std::setw(15) << "LAST NAME"
+                << std::setw(10) << "SSN"
+                << std::setw(10) << "STATUS"
+                << std::endl;
+
+            std::cout << std::string(80, '-') << std::endl;
+
+            // Iterate through the patients and display only those matching the current clinic
+            for (const auto& patient : patients) {
+                if (patient.clinicName == clinicName) {  // Check if the patient is in the current clinic
+                    hasPatients = true;
                     std::cout << std::left
                         << std::setw(30) << patient.clinicName
                         << std::setw(15) << patient.firstName
                         << std::setw(15) << patient.lastName
                         << std::setw(10) << patient.SSN
-                        << std::setw(10) << (patient.isCritical ? "Critical" : "Regular")  // Print status
+                        << std::setw(10) << (patient.isCritical ? "Critical" : "Regular")
                         << std::endl;
                 }
-        
-              break;
+            }
+
+            // If no patients were found for the clinic
+            if (!hasPatients) {
+                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
+            }
+
+            break;
         }
         case 6:
             cout << "\nReturning to main clinic menu...\n";
