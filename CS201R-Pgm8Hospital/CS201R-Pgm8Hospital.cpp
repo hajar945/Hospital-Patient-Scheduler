@@ -3,53 +3,39 @@
 //DATE: Dec. 5, 2024
 //CS201R PROF. GLADBACH
 
-
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include <string>
-#include <vector>
-#include <cctype>
 #include "Functions.h"
+#include <iomanip> // Include for setw
+#include <cctype>  // For checking numeric SSN
+
+
 
 using namespace std;
 
 int main() {
-    ifstream inputFile("patient.csv");
-    ofstream transactionFile("transaction.txt");
+    const std::string filename = "patient.csv";
+    std::vector<Patient> patients = parseCSV(filename);
 
-    if (!inputFile.is_open()) {
-        cerr << "Error opening input file!" << endl;
-        return 1;
+    std::cout << std::left
+        << std::setw(30) << "CLINIC"
+        << std::setw(15) << "FIRST NAME"
+        << std::setw(15) << "LAST NAME"
+        << std::setw(10) << "SSN"
+        << std::endl;
+
+    std::cout << std::string(65, '-') << std::endl; // Separator line
+
+    for (const auto& patient : patients) {
+        std::cout << std::left
+            << std::setw(30) << patient.clinicName
+            << std::setw(15) << patient.firstName
+            << std::setw(15) << patient.lastName
+            << std::setw(10) << patient.SSN
+            << std::endl;
     }
 
-    if (!transactionFile.is_open()) {
-        cerr << "Error opening transaction file!" << endl;
-        return 1;
-    }
-
-    string line;
-    vector<Clinic> clinics;
-
-    // Skip the header (if any)
-    getline(inputFile, line);
-
-    while (getline(inputFile, line)) {
-        stringstream ss(line);
-        string clinicName, firstName, lastName, ssn;
-
-        // Read the CSV line into variables
-        getline(ss, clinicName, ',');
-        getline(ss, firstName, ',');
-        getline(ss, lastName, ',');
-        getline(ss, ssn, ',');
-
-        // Process each patient
-        processPatient(clinicName, firstName, lastName, ssn, clinics, transactionFile);
-    }
-
-    inputFile.close();
-    transactionFile.close();
-
+    menu1(); // Start Menu 1
     return 0;
 }

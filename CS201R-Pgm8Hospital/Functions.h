@@ -1,26 +1,23 @@
-#pragma once
-
 #ifndef FUNCTIONS_H
 #define FUNCTIONS_H
 
-#include <string>
 #include <vector>
-#include <fstream>
+#include <string>
+#include <queue>
 
-// Data structure to store clinic patients
-struct Clinic {
-    std::string name;
-    std::vector<std::string> patients;  // Will store SSNs of the patients
+using namespace std;
+
+struct Patient {
+    std::string clinicName;
+    std::string firstName;
+    std::string lastName;
+    std::string SSN;
 };
 
+// Declare functions here
+string getFullClinicName(const std::string& abbreviation);
+void menu1();
+void menu2(const std::string& clinicName);
+vector<Patient> parseCSV(const std::string& filename);  // Add this declaration
 
-
-const int MAX_PATIENTS_PER_CLINIC = 10;
-
-bool isValidClinic(const std::string& clinicName);
-bool isValidSSN(const std::string& ssn);
-void processPatient(const std::string& clinicName, const std::string& firstName, const std::string& lastName, const std::string& ssn, std::vector<Clinic>& clinics, std::ofstream& transactionFile);
-
-#endif
-
-
+#endif // FUNCTIONS_H
