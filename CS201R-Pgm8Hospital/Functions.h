@@ -12,6 +12,8 @@ struct Patient {
     std::string firstName;
     std::string lastName;
     std::string SSN;
+    bool isCritical;  // Add this member to indicate if the patient is critical
+
 };
 
 // Declare functions here

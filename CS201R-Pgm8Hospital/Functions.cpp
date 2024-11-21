@@ -4,6 +4,7 @@
 #include <iostream>
 #include <cctype>  // For checking numeric SSN
 #include <queue>
+#include <iomanip> // Include for setw
 
 
 using namespace std;
@@ -120,20 +121,38 @@ void menu2(const std::string& clinicName) {
             std::cin >> SSN;
 
             // Check if SSN is valid
-            if (SSN.empty() || !isdigit ) {
-                cout << "Invalid SSN! Operation canceled." << endl;
-               // return 0;  // Exit the function if SSN is invalid
+           // Validate SSN
+            if (SSN.empty() || !std::all_of(SSN.begin(), SSN.end(), ::isdigit)) {
+                std::cout << "Invalid SSN! Operation canceled." << std::endl;
+                break;
             }
 
             // Assuming you have a vector to store patients
             patients.push_back(Patient{ clinicName, firstName, lastName, SSN });
-            std::cout << "\nPatient added!" << std::endl;
+            std::cout << "\nPatient " << firstName << " " << lastName << " added to " << clinicName << " waiting room!" << std::endl;
             break;
         }
-        case 2:
-            cout << "\nAdding critical patient to " << clinicName << endl;
-            // Implement the function for critical patient here
+        case 2: {
+            // Critical patient addition
+            string firstName, lastName, SSN;
+            std::cout << "Enter First Name: ";
+            std::cin >> firstName;
+            std::cout << "Enter Last Name: ";
+            std::cin >> lastName;
+            std::cout << "Enter SSN: ";
+            std::cin >> SSN;
+
+            // Validate SSN
+            if (SSN.empty() || !std::all_of(SSN.begin(), SSN.end(), ::isdigit)) {
+                std::cout << "Invalid SSN! Operation canceled." << std::endl;
+                break;
+            }
+
+            // Add critical patient at the beginning of the queue
+            patients.insert(patients.begin(), Patient{ clinicName, firstName, lastName, SSN, true });  // true for critical patient
+            std::cout << "\nCritical patient added!" << std::endl;
             break;
+        }
         case 3:
             cout << "\nTaking out patient for operation in " << clinicName << endl;
             // Implement operation functionality here
@@ -142,10 +161,35 @@ void menu2(const std::string& clinicName) {
             cout << "\nCancelling patient in " << clinicName << endl;
             // Implement cancel functionality here
             break;
-        case 5:
-            cout << "\nListing patients in queue for " << clinicName <<endl;
-            // Implement patient listing here
-            break;
+        case 5: {
+                std::cout << "\nListing patients in the " << clinicName << " waiting room." << std::endl;
+                if (patients.empty()) {
+                    std::cout << "No patients in the queue!" << std::endl;
+                }
+                else // Print the header
+                    std::cout << std::left
+                    << std::setw(30) << "CLINIC"
+                    << std::setw(15) << "FIRST NAME"
+                    << std::setw(15) << "LAST NAME"
+                    << std::setw(10) << "SSN"
+                    << std::setw(10) << "STATUS"  // Added STATUS column
+                    << std::endl;
+
+                std::cout << std::string(80, '-') << std::endl;  // Adjust separator length
+
+                // Iterate through the patients vector and print their details
+                for (const auto& patient : patients) {
+                    std::cout << std::left
+                        << std::setw(30) << patient.clinicName
+                        << std::setw(15) << patient.firstName
+                        << std::setw(15) << patient.lastName
+                        << std::setw(10) << patient.SSN
+                        << std::setw(10) << (patient.isCritical ? "Critical" : "Regular")  // Print status
+                        << std::endl;
+                }
+        
+              break;
+        }
         case 6:
             cout << "\nReturning to main clinic menu...\n";
             return;  // Return to Menu 1
@@ -154,44 +198,59 @@ void menu2(const std::string& clinicName) {
         }
     }
 }
-
 class DepartmentQueue {
 private:
-    std::queue<Patient> patientQueue;
-    const int maxPatients = 10;  // Max number of patients per department
+    std::queue<Patient> criticalQueue;  // Queue for critical patients
+    std::queue<Patient> regularQueue;   // Queue for regular patients
+    const int maxPatients = 10;  // Max patients in total
 
 public:
+    // Function to add a new patient to the appropriate queue
     void addPatient(const Patient& patient) {
-        if (patientQueue.size() < maxPatients) {
-            patientQueue.push(patient);
-            logTransaction(patient);
-            cout << "Patient added to the " << patient.clinicName << " queue:" << endl;
-            cout << "Name: " << patient.firstName << " " << patient.lastName << endl;
-            cout << "SSN: " << patient.SSN << endl;
-        }
-        else {
-            cout << "Cannot add patient. Department is full!" << endl;
-        }
-    }
-
-    void logTransaction(const Patient& patient) {
-        ofstream outFile("transaction_log.txt", ios::app);
-        if (outFile.is_open()) {
-            outFile << patient.clinicName << " Patient (Regular): " << patient.firstName << " " << patient.lastName << " was added to the waiting room." << endl;
-        }
-    }
-
-    void displayQueue() {
-        if (!patientQueue.empty()) {
-            queue<Patient> tempQueue = patientQueue;  // Copy to avoid modifying the original
-            while (!tempQueue.empty()) {
-                Patient patient = tempQueue.front();
-                cout << patient.firstName << " " << patient.lastName << " (SSN: " << patient.SSN << ")" << endl;
-                tempQueue.pop();
+        if (criticalQueue.size() + regularQueue.size() < maxPatients) {
+            if (patient.isCritical) {
+                criticalQueue.push(patient);
+                std::cout << "Critical patient added: " << patient.firstName << " " << patient.lastName << std::endl;
             }
+            else {
+                regularQueue.push(patient);
+                std::cout << "Regular patient added: " << patient.firstName << " " << patient.lastName << std::endl;
+            }
+            // Write transaction to file
+            writeTransactionToFile(patient);
         }
         else {
-            cout << "No patients in the queue!" << endl;
+            std::cout << "Department is full! Cannot add more patients." << std::endl;
+        }
+    }
+
+    // Function to display all patients in the queue
+    void displayQueue() {
+        std::cout << "\nCritical Patients: " << std::endl;
+        while (!criticalQueue.empty()) {
+            Patient patient = criticalQueue.front();
+            std::cout << patient.firstName << " " << patient.lastName << " (SSN: " << patient.SSN << ")" << std::endl;
+            criticalQueue.pop();
+        }
+
+        std::cout << "\nRegular Patients: " << std::endl;
+        while (!regularQueue.empty()) {
+            Patient patient = regularQueue.front();
+            std::cout << patient.firstName << " " << patient.lastName << " (SSN: " << patient.SSN << ")" << std::endl;
+            regularQueue.pop();
+        }
+    }
+
+    // Function to write transaction to file
+    void writeTransactionToFile(const Patient& patient) {
+        std::ofstream transactionFile("transactions.txt", std::ios::app);
+        if (transactionFile.is_open()) {
+            transactionFile << "Patient added: " << patient.firstName << " " << patient.lastName
+                << " (SSN: " << patient.SSN << ") - Critical: " << (patient.isCritical ? "Yes" : "No") << std::endl;
+            transactionFile.close();
+        }
+        else {
+            std::cout << "Error writing to transaction file." << std::endl;
         }
     }
 };
