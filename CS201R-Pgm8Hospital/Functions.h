@@ -12,9 +12,14 @@ struct Patient {
     std::string firstName;
     std::string lastName;
     std::string SSN;
-    bool isCritical;  // Add this member to indicate if the patient is critical
+  //indicate if the patient is critical
+    bool isCritical = false; // Default to non-critical
 
 };
+
+
+// Declare global patients vector
+extern vector<Patient> patients;
 
 // Declare functions here
 string getFullClinicName(const std::string& abbreviation);

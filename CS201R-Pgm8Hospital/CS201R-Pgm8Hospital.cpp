@@ -16,8 +16,14 @@ using namespace std;
 
 int main() {
     const std::string filename = "patient.csv";
-    std::vector<Patient> patients = parseCSV(filename);
 
+    // Parse patients from CSV
+    vector<Patient> parsedPatients = parseCSV(filename);
+
+    // Add parsed patients to the global patients vector
+    patients.insert(patients.end(), parsedPatients.begin(), parsedPatients.end());
+
+    // Display all patients (initial list from CSV)
     std::cout << std::left
         << std::setw(30) << "CLINIC"
         << std::setw(15) << "FIRST NAME"
@@ -25,7 +31,7 @@ int main() {
         << std::setw(10) << "SSN"
         << std::endl;
 
-    std::cout << std::string(65, '-') << std::endl; // Separator line
+    std::cout << std::string(65, '-') << std::endl;
 
     for (const auto& patient : patients) {
         std::cout << std::left

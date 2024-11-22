@@ -10,7 +10,7 @@
 using namespace std;
 
 
-std::vector<Patient> patients; // Declare the patients vector globally here
+vector<Patient> patients; 
 
 
 
@@ -36,6 +36,8 @@ vector<Patient> parseCSV(const std::string& filename) {
 
         // Convert abbreviation to full clinic name
         std::string clinicName = getFullClinicName(clinicAbbreviation);
+
+
 
         // Add to the list of patients
         patients.push_back(Patient{ clinicName, firstName, lastName, SSN });
@@ -170,12 +172,11 @@ void menu2(const std::string& clinicName) {
             // Implement cancel functionality here
             break;
         case 5: {
-            std::cout << "\nListing patients in the " << clinicName << " waiting room." << std::endl;
+            std::cout << "\nListing patients in the " << clinicName << " waiting room.\n";
 
-            // Filter patients by the clinic name
             bool hasPatients = false;
 
-            // Print the header
+            // Print table header
             std::cout << std::left
                 << std::setw(30) << "CLINIC"
                 << std::setw(15) << "FIRST NAME"
@@ -183,12 +184,11 @@ void menu2(const std::string& clinicName) {
                 << std::setw(10) << "SSN"
                 << std::setw(10) << "STATUS"
                 << std::endl;
-
             std::cout << std::string(80, '-') << std::endl;
 
-            // Iterate through the patients and display only those matching the current clinic
+            // Display patients matching the clinic
             for (const auto& patient : patients) {
-                if (patient.clinicName == clinicName) {  // Check if the patient is in the current clinic
+                if (patient.clinicName == clinicName) {
                     hasPatients = true;
                     std::cout << std::left
                         << std::setw(30) << patient.clinicName
@@ -200,13 +200,13 @@ void menu2(const std::string& clinicName) {
                 }
             }
 
-            // If no patients were found for the clinic
             if (!hasPatients) {
-                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
+                std::cout << "No patients in the queue for " << clinicName << "!\n";
             }
 
             break;
         }
+
         case 6:
             cout << "\nReturning to main clinic menu...\n";
             return;  // Return to Menu 1
