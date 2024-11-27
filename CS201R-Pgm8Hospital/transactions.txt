@@ -1,0 +1,6 @@
+Patient added: Rouge Bat (SSN: 349743) - Critical: No
+Patient added: Sonic Hedgehog (SSN: 3424242) - Critical: No
+Patient added: Shadow Hedgehog (SSN: 384999) - Critical: No
+Patient added: Amy Rose (SSN: 5555) - Critical: No
+Squidward,Tentacles,0000001,Pulmonary Clinic,Critical
+Mister,Krabs,2388888,Pulmonary Clinic,Critical

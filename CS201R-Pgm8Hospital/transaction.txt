@@ -1,1 +1,28 @@
-	
+SUCCESS: Patient added to Pulmonary Clinic - Yosemite Sam, SSN: 001
+SUCCESS: Patient added to Heart Clinic - Bernie Sanders, SSN: 002
+SUCCESS: Patient added to Plastic Surgery Clinic - Bugs Bunny, SSN: 003
+SUCCESS: Patient added to Pulmonary Clinic - Johnny Depp, SSN: 004
+SUCCESS: Patient added to Pulmonary Clinic - Lady Gaga, SSN: 005
+SUCCESS: Patient added to Plastic Surgery Clinic - Beyonce Knowles, SSN: 006
+SUCCESS: Patient added to Heart Clinic - Sean Connery, SSN: 007
+ERROR: Invalid clinic name in line: ERR,Lady,Gaga,999
+SUCCESS: Patient added to Plastic Surgery Clinic - Britney Spears, SSN: 021
+SUCCESS: Patient added to Heart Clinic - Spongebob Squarepants, SSN: 008
+SUCCESS: Patient added to Heart Clinic - Betty Boop, SSN: 009
+SUCCESS: Patient added to Pulmonary Clinic - Jackie Chan, SSN: 010
+SUCCESS: Patient added to Pulmonary Clinic - Mariah Carey, SSN: 011
+SUCCESS: Patient added to Pulmonary Clinic - Brad Pitt, SSN: 012
+SUCCESS: Patient added to Pulmonary Clinic - Will Smith, SSN: 013
+ERROR: Invalid SSN in line: PSC,Popeye,,ERR
+SUCCESS: Patient added to Heart Clinic - Pink Panther, SSN: 014
+SUCCESS: Patient added to Plastic Surgery Clinic - Charlie Brown, SSN: 015
+SUCCESS: Patient added to Plastic Surgery Clinic - Drake , SSN: 016
+SUCCESS: Patient added to Pulmonary Clinic - Ariana Grande, SSN: 016
+SUCCESS: Patient added to Heart Clinic - Jennifer Lopez, SSN: 017
+SUCCESS: Patient added to Pulmonary Clinic - Justin Bieber, SSN: 018
+SUCCESS: Patient added to Heart Clinic - Donald Duck, SSN: 019
+SUCCESS: Patient added to Plastic Surgery Clinic - Rihanna , SSN: 020
+SUCCESS: Patient added to Pulmonary Clinic - Scooby Doo, SSN: 111
+ERROR: Clinic full for line: PC,Velma,Dinkey,222
+ERROR: Clinic full for line: PC,Patrick,Star,434
+SUCCESS: Added new patient - Naruto Uzumaki SSN: 55

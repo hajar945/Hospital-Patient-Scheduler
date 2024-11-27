@@ -1,41 +1,54 @@
 // CS201R-Pgm8Hospital.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //NAME: Hajar Wilkes
-//DATE: Dec. 5, 2024
+//DATE: Dec. 4, 2024
 //CS201R PROF. GLADBACH
 
-#include <iostream>
-#include <fstream>
-#include <sstream>
-#include "Functions.h"
-#include <iomanip> // Include for setw
-#include <cctype>  // For checking numeric SSN
 
+/*  
+           ----      LEFT OFF     ----- 
+
+* Added the 'Add new Patient' function and it works 
+
+* The transaction file writing is strange . . must fix it 
+     so that i dont have to manually close it and open it myself 
+
+* Got started on 'Add Critical Patient' and 'Display Queue' function 
+    . . doesn't work though 
+
+
+
+
+*/
+#include "Functions.h"
+#include <sstream>
+#include <algorithm>
+#include <iostream>
+#include <limits>
 
 
 using namespace std;
 
 int main() {
-    const std::string filename = "patient.csv";
-    std::vector<Patient> patients = parseCSV(filename);
 
-    std::cout << std::left
-        << std::setw(30) << "CLINIC"
-        << std::setw(15) << "FIRST NAME"
-        << std::setw(15) << "LAST NAME"
-        << std::setw(10) << "SSN"
-        << std::endl;
+    ofstream transactionFile("transaction.txt");
 
-    std::cout << std::string(65, '-') << std::endl; // Separator line
+    // Get successfully processed patients
+    queue<Patient> patients = processPatients("patient.csv", transactionFile);
 
-    for (const auto& patient : patients) {
-        std::cout << std::left
-            << std::setw(30) << patient.clinicName
-            << std::setw(15) << patient.firstName
-            << std::setw(15) << patient.lastName
-            << std::setw(10) << patient.SSN
-            << std::endl;
+    // Print patient details
+    queue<Patient> tempQueue = patients;  // Make a copy of the queue for iteration
+    while (!tempQueue.empty()) {
+        const Patient& p = tempQueue.front();  // Access the patient at the front
+        cout << "Clinic: " << p.clinicName
+            << ", Name: " << p.firstName << " " << p.lastName
+            << ", SSN: " << p.SSN << endl;
+        tempQueue.pop();  // Pop from the temporary queue, not the original
     }
 
-    menu1(); // Start Menu 1
+    cout << "Processing complete. Check transactions.txt for results." << endl;
+    
+    menu1();
+    transactionFile.flush();  // Ensure all data is written
+    transactionFile.close(); // Close file when done
     return 0;
 }
