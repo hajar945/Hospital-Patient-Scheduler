@@ -426,9 +426,18 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
         case 5: {
             // List patients
             displayQueue(clinicName);  // Use the improved displayQueue function
+                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
+            }
+        case 6: {
+                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
+            }
+        case 6:
+                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
+            }
+        case 6:
             break;
         }
-        case 6: {
+        case 6:
             cout << "\nReturning to main clinic menu...\n";
             
             return;  // Return to Menu 1
