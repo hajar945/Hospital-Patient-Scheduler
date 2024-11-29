@@ -4,21 +4,7 @@
 //CS201R PROF. GLADBACH
 
 
-/*  
-           ----      LEFT OFF     ----- 
 
-* Added the 'Add new Patient' function and it works 
-
-* The transaction file writing is strange . . must fix it 
-     so that i dont have to manually close it and open it myself 
-
-* Got started on 'Add Critical Patient' and 'Display Queue' function 
-    . . doesn't work though 
-
-
-
-
-*/
 #include "Functions.h"
 #include <sstream>
 #include <algorithm>
@@ -30,7 +16,7 @@ using namespace std;
 
 int main() {
 
-    ofstream transactionFile("transaction.txt");
+    ofstream transactionFile("transaction.txt", ios::trunc); // Reset the file on each run
 
     // Get successfully processed patients
     queue<Patient> patients = processPatients("patient.csv", transactionFile);
@@ -48,7 +34,6 @@ int main() {
     cout << "Processing complete. Check transactions.txt for results." << endl;
     
     menu1();
-    transactionFile.flush();  // Ensure all data is written
-    transactionFile.close(); // Close file when done
+    //transactionFile.close();
     return 0;
 }

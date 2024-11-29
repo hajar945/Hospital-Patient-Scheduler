@@ -27,7 +27,8 @@ struct Patient {
 
 queue<Patient> processPatients(const string& inputFile, ofstream& transFile);
 bool isNumeric(const string& ssn);
-void logTransaction(ofstream& transactionFile, const string& message);
+void logTransaction(ofstream& transFile, const string& message);
+
 string convertClinicName(const string& abbreviation);
 void menu1();
 void displayClinicMenuOptions();

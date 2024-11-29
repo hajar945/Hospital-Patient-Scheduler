@@ -1,28 +1,52 @@
-SUCCESS: Patient added to Pulmonary Clinic - Yosemite Sam, SSN: 001
-SUCCESS: Patient added to Heart Clinic - Bernie Sanders, SSN: 002
-SUCCESS: Patient added to Plastic Surgery Clinic - Bugs Bunny, SSN: 003
-SUCCESS: Patient added to Pulmonary Clinic - Johnny Depp, SSN: 004
-SUCCESS: Patient added to Pulmonary Clinic - Lady Gaga, SSN: 005
-SUCCESS: Patient added to Plastic Surgery Clinic - Beyonce Knowles, SSN: 006
-SUCCESS: Patient added to Heart Clinic - Sean Connery, SSN: 007
-ERROR: Invalid clinic name in line: ERR,Lady,Gaga,999
-SUCCESS: Patient added to Plastic Surgery Clinic - Britney Spears, SSN: 021
-SUCCESS: Patient added to Heart Clinic - Spongebob Squarepants, SSN: 008
-SUCCESS: Patient added to Heart Clinic - Betty Boop, SSN: 009
-SUCCESS: Patient added to Pulmonary Clinic - Jackie Chan, SSN: 010
-SUCCESS: Patient added to Pulmonary Clinic - Mariah Carey, SSN: 011
-SUCCESS: Patient added to Pulmonary Clinic - Brad Pitt, SSN: 012
-SUCCESS: Patient added to Pulmonary Clinic - Will Smith, SSN: 013
-ERROR: Invalid SSN in line: PSC,Popeye,,ERR
-SUCCESS: Patient added to Heart Clinic - Pink Panther, SSN: 014
-SUCCESS: Patient added to Plastic Surgery Clinic - Charlie Brown, SSN: 015
-SUCCESS: Patient added to Plastic Surgery Clinic - Drake , SSN: 016
-SUCCESS: Patient added to Pulmonary Clinic - Ariana Grande, SSN: 016
-SUCCESS: Patient added to Heart Clinic - Jennifer Lopez, SSN: 017
-SUCCESS: Patient added to Pulmonary Clinic - Justin Bieber, SSN: 018
-SUCCESS: Patient added to Heart Clinic - Donald Duck, SSN: 019
-SUCCESS: Patient added to Plastic Surgery Clinic - Rihanna , SSN: 020
-SUCCESS: Patient added to Pulmonary Clinic - Scooby Doo, SSN: 111
-ERROR: Clinic full for line: PC,Velma,Dinkey,222
-ERROR: Clinic full for line: PC,Patrick,Star,434
-SUCCESS: Added new patient - Naruto Uzumaki SSN: 55
+Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
+Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
+Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
+Regular patient Johnny Depp [004] added to the Pulmonary Clinic waiting room
+Regular patient Lady Gaga [005] added to the Pulmonary Clinic waiting room
+Regular patient Beyonce Knowles [006] added to the Plastic Surgery Clinic waiting room
+Regular patient Sean Connery [007] added to the Heart Clinic waiting room
+Regular patient Britney Spears [021] added to the Plastic Surgery Clinic waiting room
+Regular patient Spongebob Squarepants [008] added to the Heart Clinic waiting room
+Regular patient Betty Boop [009] added to the Heart Clinic waiting room
+Regular patient Jackie Chan [010] added to the Pulmonary Clinic waiting room
+Regular patient Mariah Carey [011] added to the Pulmonary Clinic waiting room
+Regular patient Brad Pitt [012] added to the Pulmonary Clinic waiting room
+Regular patient Will Smith [013] added to the Pulmonary Clinic waiting room
+Regular patient Pink Panther [014] added to the Heart Clinic waiting room
+Regular patient Charlie Brown [015] added to the Plastic Surgery Clinic waiting room
+Regular patient Drake  [016] added to the Plastic Surgery Clinic waiting room
+Regular patient Ariana Grande [016] added to the Pulmonary Clinic waiting room
+Regular patient Jennifer Lopez [017] added to the Heart Clinic waiting room
+Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
+Regular patient Donald Duck [019] added to the Heart Clinic waiting room
+Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
+Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
+Regular patient regularrrr patient [394943] added to the Heart Clinic waiting room
+Critical patient criticla patient [34343] added to the Heart Clinic waiting room
+Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
+Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
+Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
+Regular patient Johnny Depp [004] added to the Pulmonary Clinic waiting room
+Regular patient Lady Gaga [005] added to the Pulmonary Clinic waiting room
+Regular patient Beyonce Knowles [006] added to the Plastic Surgery Clinic waiting room
+Regular patient Sean Connery [007] added to the Heart Clinic waiting room
+Regular patient Britney Spears [021] added to the Plastic Surgery Clinic waiting room
+Regular patient Spongebob Squarepants [008] added to the Heart Clinic waiting room
+Regular patient Betty Boop [009] added to the Heart Clinic waiting room
+Regular patient Jackie Chan [010] added to the Pulmonary Clinic waiting room
+Regular patient Mariah Carey [011] added to the Pulmonary Clinic waiting room
+Regular patient Brad Pitt [012] added to the Pulmonary Clinic waiting room
+Regular patient Will Smith [013] added to the Pulmonary Clinic waiting room
+Regular patient Pink Panther [014] added to the Heart Clinic waiting room
+Regular patient Charlie Brown [015] added to the Plastic Surgery Clinic waiting room
+Regular patient Drake  [016] added to the Plastic Surgery Clinic waiting room
+Regular patient Ariana Grande [016] added to the Pulmonary Clinic waiting room
+Regular patient Jennifer Lopez [017] added to the Heart Clinic waiting room
+Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
+Regular patient Donald Duck [019] added to the Heart Clinic waiting room
+Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
+Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
+Regular patient regularrrr patient [394943] added to the Heart Clinic waiting room
+Regular patient regular guy [3425] added to the Plastic Surgery Clinic waiting room
+Critical patient criticla patient [34343] added to the Heart Clinic waiting room
+Critical patient another one [939494] added to the Heart Clinic waiting room

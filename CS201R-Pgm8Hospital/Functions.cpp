@@ -32,14 +32,50 @@ bool isNumeric(const string& ssn) {
 // Function to log transactions
 void logTransaction(ofstream& transFile, const string& message) {
     if (transFile.is_open()) {
-        cout << "Logging transaction: " << message << endl;  // Debugging line
-        transFile << message << endl;
-        transFile.flush();  // Ensure data is written
+       // transFile << "Transaction: " << message << endl;
+        transFile.flush();  // Ensure immediate writing
     }
     else {
         cout << "Error: Transaction file not open for logging!" << endl;
     }
+    
+
+    // Print all regular patients first
+    queue<Patient> tempRegular = regularPatients;  // Temporary queue for regular patients
+    while (!tempRegular.empty()) {
+        Patient p = tempRegular.front();
+        tempRegular.pop();
+
+        string status = "Regular";
+        // Log the patient info
+        if (transFile.is_open()) {
+          //  transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
+            transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
+
+        }
+        else {
+            cout << "Error: Transaction file not open for logging!" << endl;
+        }
+    }
+
+    // Print all critical patients next
+    queue<Patient> tempCritical = criticalPatients;  // Temporary queue for critical patients
+    while (!tempCritical.empty()) {
+        Patient p = tempCritical.front();
+        tempCritical.pop();
+
+        string status = "Critical";
+        // Log the patient info
+        if (transFile.is_open()) {
+            //transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
+           transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
+        }
+        else {
+            cout << "Error: Transaction file not open for logging!" << endl;
+        }
+    }
 }
+
 
 
 // Function to process patients from CSV file and update the queue
@@ -83,8 +119,8 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
         Patient patient = { fullClinicName, firstName, lastName, SSN };
         patients.push(patient);
          
-            // Add to the appropriate queue
-            regularPatients.push(patient);
+        // Add to the appropriate queue
+        regularPatients.push(patient);
 
         if (fullClinicName == "Heart Clinic") heartCount++;
         else if (fullClinicName == "Pulmonary Clinic") pulmonaryCount++;
@@ -102,8 +138,6 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
 // Function to add a new patient to the queue
 void addNewPatient(const string & clinicName, ofstream & transFile) {
 
-    // Open the transaction file in append mode
-   // ofstream transFile("transacion.txt", ios::app);
 
     // Check if clinic capacity is already full
     int heartCount = 0, pulmonaryCount = 0, plasticSurgeryCount = 0;
@@ -125,6 +159,8 @@ void addNewPatient(const string & clinicName, ofstream & transFile) {
         cout << "ERROR: " << clinicName << " is full. Cannot add more patients." << endl;
         return;
     }
+
+
 
     string firstName, lastName, SSN;
     cout << "Enter First Name: ";
@@ -155,10 +191,7 @@ void addNewPatient(const string & clinicName, ofstream & transFile) {
     // Log the transaction
     logTransaction(transFile, "SUCCESS: Added new patient - " + firstName + " " + lastName + " SSN: " + SSN);
 
-    // Close transaction file
-    transFile.flush();  // Ensure data is written
-    transFile.close();
-
+    
     // Confirm patient information
     cout << "\nPatient Added: " << firstName << " " << lastName << " [" << SSN << "] to " << clinicName << endl;
     cout << "\nPress any key to return to the clinic menu...";
@@ -170,7 +203,7 @@ void addNewPatient(const string & clinicName, ofstream & transFile) {
 
 // Function to add a critical patient to the critical queue
 void addCriticalPatient(const string& clinicName, const string& transactionFile) {
-    ofstream transFile(transactionFile, ios::app);
+   // ofstream transFile(transactionFile, ios::trunc);
 
     // Count the number of patients in the specified clinic
     int heartCount = 0, pulmonaryCount = 0, plasticSurgeryCount = 0;
@@ -211,8 +244,9 @@ void addCriticalPatient(const string& clinicName, const string& transactionFile)
     // Add patient to the critical queue
     Patient criticalPatient = { clinicName, firstName, lastName, SSN };
     criticalPatients.push(criticalPatient);
+    patients.push(criticalPatient);
 
-    // Log transaction
+   /* // Log transaction
     if (transFile.is_open()) {
         logTransaction(transFile, clinicName + " Patient (Critical): " +
             firstName + " " + lastName + " was added to the waiting room");
@@ -221,7 +255,7 @@ void addCriticalPatient(const string& clinicName, const string& transactionFile)
     else {
         cout << "Error opening transaction file for logging!" << endl;
     }
-
+    */
     // Confirm patient addition
     cout << "\nCritical Patient Added: " << firstName << " " << lastName
         << " [" << SSN << "] to " << clinicName << endl;
@@ -296,12 +330,7 @@ void displayClinicMenu() {
 
 void menu1() {
 
-    ofstream transactionFile("transaction.txt", ios::app); // Open file once
-
-    if (!transactionFile.is_open()) {
-        cout << "Error opening transaction file!" << endl;
-        return;
-    }
+    ofstream transactionFile("transaction.txt", ios::trunc); // Open file once
 
     int choice;
     while (true) {
@@ -380,41 +409,9 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
             break;
         }
         case 2: {
-            // Check if the critical patients queue is full before taking input
-            if (criticalPatients.size() >= 10 || regularPatients.size() >= 10
-                || criticalPatients.size() + regularPatients.size() >= 10) { // Assume MAX_QUEUE_SIZE is defined
-                cout << "ERROR: The patients queue is full. Operation canceled." << endl;
-                break;
-            }
-
-            // Add a critical patient
-            string firstName, lastName, SSN;
-
-            cout << "Enter First Name for Critical Patient: ";
-            cin >> firstName;
-
-            cout << "Enter Last Name: ";
-            cin >> lastName;
-
-            cout << "Enter SSN: ";
-            cin >> SSN;
-
-            // Validate SSN
-            if (SSN.empty() || !isNumeric(SSN) || SSN.length() != 9) {
-                cout << "ERROR: Invalid SSN. SSN must be a 9-digit number. Operation canceled." << endl;
-                break;
-            }
-
-            // Create and add critical patient
-            Patient criticalPatient = { clinicName, firstName, lastName, SSN };
-            criticalPatients.push(criticalPatient);
-
-            // Log transaction
-            string logEntry = "Critical Patient Added to Queue: " + firstName + " " + lastName + " [" + SSN + "]";
-            logTransaction(transactionFile, logEntry);
-
-            cout << logEntry << endl;
+            addCriticalPatient(clinicName, "transaction.txt");
             break;
+
         }
 
         case 3: {
@@ -433,6 +430,7 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
         }
         case 6: {
             cout << "\nReturning to main clinic menu...\n";
+            
             return;  // Return to Menu 1
         }
         default: 
