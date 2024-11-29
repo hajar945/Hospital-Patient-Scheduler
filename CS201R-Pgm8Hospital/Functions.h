@@ -1,3 +1,9 @@
+#ifndef FUNCTIONS_H
+#define FUNCTIONS_H
+
+
+#include "Clinic.h"
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -7,23 +13,31 @@
 
 using namespace std;
 
+
 // Define Clinic Constants
 const string HEART_CLINIC = "Heart Clinic";
 const string PULMONARY_CLINIC = "Pulmonary Clinic";
 const string PLASTIC_SURGERY_CLINIC = "Plastic Surgery Clinic";
 
 
+// Other Functions
+queue<Patient> processPatients(const string& inputFile, ofstream& transFile);
+bool isNumeric(const string& ssn);
+void logTransaction(ofstream& transFile, const string& message);
+string convertClinicName(const string& abbreviation);
+void menu1();
+void displayClinicMenuOptions();
+void menu2(const string& clinicName, ofstream& transactionFile);
 
 
-// Struct to hold patient information
-struct Patient {
-    string clinicName;
-    string firstName;
-    string lastName;
-    string SSN;
-    bool isCritical = false;  // For critical patients
-};
+#endif
 
+
+
+
+
+
+/*
 
 queue<Patient> processPatients(const string& inputFile, ofstream& transFile);
 bool isNumeric(const string& ssn);
@@ -42,3 +56,4 @@ void menu2(const string& clinicName, ofstream& transactionFile);
 
 
 
+*/

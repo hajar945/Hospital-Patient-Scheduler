@@ -6,6 +6,8 @@
 
 
 #include "Functions.h"
+#include "Clinic.h"
+
 #include <sstream>
 #include <algorithm>
 #include <iostream>

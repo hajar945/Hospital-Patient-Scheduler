@@ -1,0 +1,42 @@
+#ifndef CLINIC_H
+#define CLINIC_H
+
+#include <queue>
+#include <string>
+#include <sstream>
+#include <algorithm>
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+// Struct to hold patient information
+struct Patient {
+    string clinicName;
+    string firstName;
+    string lastName;
+    string SSN;
+    bool isCritical = false;  // For critical patients
+};
+
+
+// Clinic class to manage patients
+class Clinic {
+private:
+    string clinicName;
+    queue<Patient> patientQueue;
+
+public:
+    // Default constructor
+    Clinic();
+
+    // Parameterized constructor
+    Clinic(const string& name);
+
+    void addNewPatient(const string& clinicName, ofstream& transFile);    
+    void addCriticalPatient(const string& clinicName, ofstream& transFile);
+    void displayQueue(const string& clinicName) const;
+
+};
+
+#endif

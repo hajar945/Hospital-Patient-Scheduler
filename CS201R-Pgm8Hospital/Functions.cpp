@@ -1,5 +1,9 @@
 #include "Functions.h"
+#include "Clinic.h"
+
+
 #include <sstream>
+#include <fstream> 
 #include <algorithm>
 #include <iostream>
 #include <string>
@@ -136,7 +140,7 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
 
 
 // Function to add a new patient to the queue
-void addNewPatient(const string & clinicName, ofstream & transFile) {
+void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
 
 
     // Check if clinic capacity is already full
@@ -202,7 +206,7 @@ void addNewPatient(const string & clinicName, ofstream & transFile) {
 
 
 // Function to add a critical patient to the critical queue
-void addCriticalPatient(const string& clinicName, const string& transactionFile) {
+void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
    // ofstream transFile(transactionFile, ios::trunc);
 
     // Count the number of patients in the specified clinic
@@ -268,7 +272,7 @@ void addCriticalPatient(const string& clinicName, const string& transactionFile)
 
 
 // Function to display the queue for a specific clinic
-void displayQueue(const string& clinicName) {
+void Clinic::displayQueue(const string& clinicName) const {
     cout << "\nListing all patients in the " << clinicName << " queue.\n";
     cout << left << setw(25) << "CLINIC"
         << setw(25) << "NAME"
@@ -312,7 +316,7 @@ void displayQueue(const string& clinicName) {
         cout << "\nNo patients found for the specified clinic.\n";
     }
 
-    cout << "\nPress Enter to return to the clinic menu...";
+    cout << "\nPress any key to return to the clinic menu...";
     cin.ignore();
     cin.get();
 }
@@ -401,15 +405,18 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
             continue;  // Restart the loop
         }
 
+
+        Clinic clinic; // Create an instance of Clinic class
+
         switch (choice) {
         case 1: {
-          //  string firstName, lastName, SSN;
+
             // Add a regular patient
-            addNewPatient(clinicName, transactionFile);
+            clinic.addNewPatient(clinicName, transactionFile);            
             break;
         }
         case 2: {
-            addCriticalPatient(clinicName, "transaction.txt");
+            clinic.addCriticalPatient(clinicName, transactionFile);
             break;
 
         }
@@ -425,8 +432,8 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
         }
         case 5: {
             // List patients
-            displayQueue(clinicName);  // Use the improved displayQueue function
-                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
+            clinic.displayQueue(clinicName);  // Use the improved displayQueue function
+            break;
             }
         
         case 6: {

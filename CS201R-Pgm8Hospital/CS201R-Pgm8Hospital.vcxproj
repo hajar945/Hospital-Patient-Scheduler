@@ -127,6 +127,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Clinic.cpp" />
     <ClCompile Include="CS201R-Pgm8Hospital.cpp" />
     <ClCompile Include="Functions.cpp" />
   </ItemGroup>
@@ -134,6 +135,7 @@
     <None Include="patient.csv" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Clinic.h" />
     <ClInclude Include="Functions.h" />
   </ItemGroup>
   <ItemGroup>
