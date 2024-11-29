@@ -428,23 +428,15 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
             displayQueue(clinicName);  // Use the improved displayQueue function
                 std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
             }
+        
         case 6: {
-                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
-            }
-        case 6:
-                std::cout << "No patients in the queue for " << clinicName << "!" << std::endl;
-            }
-        case 6:
-            break;
-        }
-        case 6:
             cout << "\nReturning to main clinic menu...\n";
-            
+
             return;  // Return to Menu 1
         }
-        default: 
+        default:
             cout << "Invalid input. Please enter a number between 1 and 6.\n";
-        
+
         }
     }
 }
