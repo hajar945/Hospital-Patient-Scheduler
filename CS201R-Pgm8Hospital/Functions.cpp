@@ -271,6 +271,78 @@ void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
 
 
 
+void Clinic::operatePatient(const string& clinicName, ofstream& transFile) {
+    bool patientFound = false;
+
+    // Process critical patients first
+    queue<Patient> tempCritical;
+    while (!criticalPatients.empty()) {
+        Patient p = criticalPatients.front();
+        criticalPatients.pop();
+
+        if (!patientFound && p.clinicName == clinicName) {
+            patientFound = true;
+
+            cout << p.clinicName << " Critical Patient: " << p.firstName << " " << p.lastName
+                << " was taken to the operating room.\n";
+
+            if (transFile.is_open()) {
+                transFile << "Moved Critical Patient to Operation Room: "
+                    << p.firstName << " " << p.lastName << endl;
+            }
+        }
+        else {
+            tempCritical.push(p);  // Keep other patients
+        }
+    }
+    criticalPatients = tempCritical;
+
+    if (patientFound) return;
+
+    // Process regular patients if no critical patient was found
+    queue<Patient> tempRegular;
+    while (!regularPatients.empty()) {
+        Patient p = regularPatients.front();
+        regularPatients.pop();
+
+        if (!patientFound && p.clinicName == clinicName) {
+            patientFound = true;
+
+            cout << p.clinicName << " Regular Patient: " << p.firstName << " " << p.lastName
+                << " was taken to the operating room.\n";
+
+            if (transFile.is_open()) {
+                transFile << "Moved Regular Patient to Operation Room: "
+                    << p.firstName << " " << p.lastName << endl;
+            }
+        }
+        else {
+            tempRegular.push(p);  // Keep other patients
+        }
+    }
+    regularPatients = tempRegular;
+
+    // Remove the operated patient from the global queue
+    if (patientFound) {
+        queue<Patient> tempPatients;
+        while (!patients.empty()) {
+            Patient p = patients.front();
+            patients.pop();
+            if (p.clinicName == clinicName && patientFound) {
+                patientFound = false;  // Operated patient removed
+            }
+            else {
+                tempPatients.push(p);
+            }
+        }
+        patients = tempPatients;
+    }
+    else {
+        cout << "No patients found in " << clinicName << " for operation.\n";
+    }
+}
+
+
 // Function to display the queue for a specific clinic
 void Clinic::displayQueue(const string& clinicName) const {
     cout << "\nListing all patients in the " << clinicName << " queue.\n";
@@ -422,8 +494,7 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
         }
 
         case 3: {
-            cout << "\n**UNDER CONSTRUCTION**\n\tTaking out patient for operation in " << clinicName << endl;
-
+            clinic.operatePatient(clinicName, transactionFile);
             break;
         }
         case 4: {

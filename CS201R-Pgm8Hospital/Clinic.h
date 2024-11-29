@@ -36,7 +36,7 @@ public:
     void addNewPatient(const string& clinicName, ofstream& transFile);    
     void addCriticalPatient(const string& clinicName, ofstream& transFile);
     void displayQueue(const string& clinicName) const;
-
+    void operatePatient(const string& clinicName, ofstream& transFile);
 };
 
 #endif
