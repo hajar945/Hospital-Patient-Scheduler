@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <iostream>
 #include <limits>
+#include <map> 
+
 
 using namespace std;
 
@@ -37,6 +39,7 @@ public:
     void addCriticalPatient(const string& clinicName, ofstream& transFile);
     void displayQueue(const string& clinicName) const;
     void operatePatient(const string& clinicName, ofstream& transFile);
+    void cancelPatient(ofstream& transFile, const string& clinicName, const map<string, Clinic*>& allClinics);
 };
 
 #endif

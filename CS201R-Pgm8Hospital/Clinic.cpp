@@ -8,6 +8,7 @@
 #include <string>
 #include <queue>  
 #include <iomanip>
+#include <map> 
 
 
 Clinic::Clinic() {
