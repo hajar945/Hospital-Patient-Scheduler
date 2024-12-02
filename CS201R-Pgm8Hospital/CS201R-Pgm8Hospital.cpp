@@ -19,8 +19,8 @@ using namespace std;
 
 int main() {
 
-    ofstream transactionFile("transaction.txt", ios::trunc); // Reset the file on each run
-
+    ofstream transactionFile("transaction.txt", ios::app); // Reset the file on each run
+   
     // Get successfully processed patients
     queue<Patient> patients = processPatients("patient.csv", transactionFile);
 
@@ -37,6 +37,6 @@ int main() {
     cout << "Processing complete. Check transactions.txt for results." << endl;
     
     menu1();
-    //transactionFile.close();
+    transactionFile.close();
     return 0;
 }

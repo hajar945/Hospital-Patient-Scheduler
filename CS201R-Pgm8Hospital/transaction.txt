@@ -1,10 +1,48 @@
-CANCEL: Patient Brad Pitt [012] cancelled from the queue of Pulmonary Clinic.
-Moved Regular Patient to Operation Room: Yosemite Sam
-Moved Regular Patient to Operation Room: Johnny Depp
-Moved Regular Patient to Operation Room: Lady Gaga
-Moved Regular Patient to Operation Room: Jackie Chan
-Moved Regular Patient to Operation Room: Mariah Carey
-Moved Regular Patient to Operation Room: Will Smith
-Moved Regular Patient to Operation Room: Ariana Grande
-Moved Regular Patient to Operation Room: Justin Bieber
-Moved Regular Patient to Operation Room: Scooby Doo
+Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
+Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
+Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
+Regular patient Johnny Depp [004] added to the Pulmonary Clinic waiting room
+Regular patient Lady Gaga [005] added to the Pulmonary Clinic waiting room
+Regular patient Beyonce Knowles [006] added to the Plastic Surgery Clinic waiting room
+Regular patient Sean Connery [007] added to the Heart Clinic waiting room
+Regular patient Britney Spears [021] added to the Plastic Surgery Clinic waiting room
+Regular patient Spongebob Squarepants [008] added to the Heart Clinic waiting room
+Regular patient Betty Boop [009] added to the Heart Clinic waiting room
+Regular patient Jackie Chan [010] added to the Pulmonary Clinic waiting room
+Regular patient Mariah Carey [011] added to the Pulmonary Clinic waiting room
+Regular patient Brad Pitt [012] added to the Pulmonary Clinic waiting room
+Regular patient Will Smith [013] added to the Pulmonary Clinic waiting room
+Regular patient Pink Panther [014] added to the Heart Clinic waiting room
+Regular patient Charlie Brown [015] added to the Plastic Surgery Clinic waiting room
+Regular patient Drake  [016] added to the Plastic Surgery Clinic waiting room
+Regular patient Ariana Grande [016] added to the Pulmonary Clinic waiting room
+Regular patient Jennifer Lopez [017] added to the Heart Clinic waiting room
+Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
+Regular patient Donald Duck [019] added to the Heart Clinic waiting room
+Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
+Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
+Regular patient Yogo Slavia [0112] added to the Plastic Surgery Clinic waiting room
+Critical patient Yo Mama [03492] added to the Heart Clinic waiting room
+Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
+Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
+Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
+Regular patient Johnny Depp [004] added to the Pulmonary Clinic waiting room
+Regular patient Lady Gaga [005] added to the Pulmonary Clinic waiting room
+Regular patient Beyonce Knowles [006] added to the Plastic Surgery Clinic waiting room
+Regular patient Sean Connery [007] added to the Heart Clinic waiting room
+Regular patient Britney Spears [021] added to the Plastic Surgery Clinic waiting room
+Regular patient Spongebob Squarepants [008] added to the Heart Clinic waiting room
+Regular patient Betty Boop [009] added to the Heart Clinic waiting room
+Regular patient Jackie Chan [010] added to the Pulmonary Clinic waiting room
+Regular patient Mariah Carey [011] added to the Pulmonary Clinic waiting room
+Regular patient Brad Pitt [012] added to the Pulmonary Clinic waiting room
+Regular patient Will Smith [013] added to the Pulmonary Clinic waiting room
+Regular patient Pink Panther [014] added to the Heart Clinic waiting room
+Regular patient Charlie Brown [015] added to the Plastic Surgery Clinic waiting room
+Regular patient Drake  [016] added to the Plastic Surgery Clinic waiting room
+Regular patient Ariana Grande [016] added to the Pulmonary Clinic waiting room
+Regular patient Jennifer Lopez [017] added to the Heart Clinic waiting room
+Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
+Regular patient Donald Duck [019] added to the Heart Clinic waiting room
+Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
+Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
