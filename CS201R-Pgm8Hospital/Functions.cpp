@@ -10,6 +10,7 @@
 #include <queue>  
 #include <iomanip>
 #include <map> 
+#include <string_view>
 
 using namespace std;
 
@@ -37,14 +38,18 @@ bool isNumeric(const string& ssn) {
 // Function to log transactions
 void logTransaction(ofstream& transFile, const string& message) {
     if (transFile.is_open()) {
-       // transFile << "Transaction: " << message << endl;
+         transFile << "Transaction: " << message << endl;
         transFile.flush();  // Ensure immediate writing
+        
+        if (message.find("ERROR") != string::npos) {
+
+            return;
+        }
     }
     else {
         cout << "Error: Transaction file not open for logging!" << endl;
     }
     
-
     // Print all regular patients first
     queue<Patient> tempRegular = regularPatients;  // Temporary queue for regular patients
     while (!tempRegular.empty()) {
@@ -54,7 +59,7 @@ void logTransaction(ofstream& transFile, const string& message) {
         string status = "Regular";
         // Log the patient info
         if (transFile.is_open()) {
-          //  transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
+            //  transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
             transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
 
         }
@@ -73,7 +78,7 @@ void logTransaction(ofstream& transFile, const string& message) {
         // Log the patient info
         if (transFile.is_open()) {
             //transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
-           transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
+            transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
         }
         else {
             cout << "Error: Transaction file not open for logging!" << endl;
@@ -104,7 +109,7 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
         string fullClinicName = convertClinicName(clinicName);
 
         if (fullClinicName == "Invalid Clinic") {
-          
+
             logTransaction(transFile, "ERROR: Invalid clinic name in line: " + line);
             continue;
         }
@@ -124,7 +129,7 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
 
         Patient patient = { fullClinicName, firstName, lastName, SSN };
         patients.push(patient);
-         
+
         // Add to the appropriate queue
         regularPatients.push(patient);
 
@@ -132,11 +137,11 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
         else if (fullClinicName == "Pulmonary Clinic") pulmonaryCount++;
         else if (fullClinicName == "Plastic Surgery Clinic") plasticSurgeryCount++;
 
-        logTransaction(transFile, "SUCCESS: Patient added to " + fullClinicName + " - " +
-            firstName + " " + lastName + ", SSN: " + SSN);
     }
+    logTransaction(transFile, ""); //outside while loop to avoid repition of reading CSV
 
-    //file.close();
+
+    file.close();
     return patients; // Return successfully processed patients
 }
 
@@ -197,7 +202,7 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
     // Log the transaction
     logTransaction(transFile, "SUCCESS: Added new patient - " + firstName + " " + lastName + " SSN: " + SSN);
 
-    
+
     // Confirm patient information
     cout << "\nPatient Added: " << firstName << " " << lastName << " [" << SSN << "] to " << clinicName << endl;
     cout << "\nPress any key to return to the clinic menu...";
@@ -209,9 +214,9 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
 
 // Function to add a critical patient to the critical queue
 void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
-   // ofstream transFile(transactionFile, ios::trunc);
+    // ofstream transFile(transactionFile, ios::trunc);
 
-    // Count the number of patients in the specified clinic
+     // Count the number of patients in the specified clinic
     int heartCount = 0, pulmonaryCount = 0, plasticSurgeryCount = 0;
     const int maxCapacity = 10;
 
@@ -252,17 +257,17 @@ void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
     criticalPatients.push(criticalPatient);
     patients.push(criticalPatient);
 
-   /* // Log transaction
-    if (transFile.is_open()) {
-        logTransaction(transFile, clinicName + " Patient (Critical): " +
-            firstName + " " + lastName + " was added to the waiting room");
-        transFile.close();
-    }
-    else {
-        cout << "Error opening transaction file for logging!" << endl;
-    }
-    */
-    // Confirm patient addition
+    /* // Log transaction
+     if (transFile.is_open()) {
+         logTransaction(transFile, clinicName + " Patient (Critical): " +
+             firstName + " " + lastName + " was added to the waiting room");
+         transFile.close();
+     }
+     else {
+         cout << "Error opening transaction file for logging!" << endl;
+     }
+     */
+     // Confirm patient addition
     cout << "\nCritical Patient Added: " << firstName << " " << lastName
         << " [" << SSN << "] to " << clinicName << endl;
     cout << "\nPress any key to return to the clinic menu...";
@@ -414,7 +419,7 @@ void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const 
                 continue; // Skip adding this patient back to the queue
             }
             else {
-               // cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
+                // cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
                 if (transFile.is_open()) {
                     transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
                 }
@@ -475,9 +480,9 @@ void displayClinicMenu() {
     std::cout << "Please enter the clinic of interest: ";
 }
 
-void menu1() {
+void menu1(ofstream& transactionFile) {
 
-    ofstream transactionFile("transaction.txt", ios::trunc); // Open file once
+    //ofstream transactionFile("transaction.txt", ios::trunc); // Open file once
 
     int choice;
     while (true) {
@@ -494,15 +499,25 @@ void menu1() {
 
         switch (choice) {
         case 1:
+            transactionFile << "\n================== HEART CLINIC WAS SELECTED +=====================\n";
             menu2("Heart Clinic", transactionFile);
+           
             break;
         case 2:
+            transactionFile << "\n================== PULMONARY CLINIC WAS SELECTED +=====================\n";
+
             menu2("Pulmonary Clinic", transactionFile);
+
             break;
         case 3:
+            transactionFile << "\n================== PLASTIC SURGERY CLINIC WAS SELECTED +=====================\n";
+
             menu2("Plastic Surgery Clinic", transactionFile);
+
             break;
         case 4:
+            transactionFile << "\n================== PROGRAME EXITED +=====================\n";
+
             std::cout << "\nExiting the program..." << std::endl;
 
             transactionFile.flush();  // Ensure all data is written
@@ -531,7 +546,7 @@ void displayClinicMenuOptions() {
 void menu2(const string& clinicName, ofstream& transactionFile) {
     int choice;
 
-   
+
 
     while (true) {
         cout << "\nWelcome to the " << clinicName << endl;
@@ -555,7 +570,7 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
         case 1: {
 
             // Add a regular patient
-            clinic.addNewPatient(clinicName, transactionFile);            
+            clinic.addNewPatient(clinicName, transactionFile);
             break;
         }
         case 2: {
@@ -569,7 +584,7 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
             break;
         }
         case 4: {
-            
+
             std::map<std::string, Clinic*> allClinics;
 
             clinic.cancelPatient(transactionFile, clinicName, allClinics);
@@ -580,8 +595,8 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
             // List patients
             clinic.displayQueue(clinicName);  // Use the improved displayQueue function
             break;
-            }
-        
+        }
+
         case 6: {
             cout << "\nReturning to main clinic menu...\n";
 

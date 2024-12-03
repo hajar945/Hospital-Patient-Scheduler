@@ -1,3 +1,8 @@
+Transaction: ERROR: Invalid clinic name in line: ERR,Lady,Gaga,999
+Transaction: ERROR: Invalid SSN in line: PSC,Popeye,,ERR
+Transaction: ERROR: Clinic full for line: PC,Velma,Dinkey,222
+Transaction: ERROR: Clinic full for line: PC,Patrick,Star,434
+Transaction: 
 Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
 Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
 Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
@@ -21,7 +26,9 @@ Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
 Regular patient Donald Duck [019] added to the Heart Clinic waiting room
 Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
 Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
-Regular patient Heart Guy [3232323232323] added to the Heart Clinic waiting room
+
+================== PLASTIC SURGERY CLINIC WAS SELECTED +=====================
+Transaction: SUCCESS: Added new patient - PLSASTIC REUGLAR SSN: 7684723
 Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
 Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
 Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
@@ -45,3 +52,6 @@ Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
 Regular patient Donald Duck [019] added to the Heart Clinic waiting room
 Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
 Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
+Regular patient PLSASTIC REUGLAR [7684723] added to the Plastic Surgery Clinic waiting room
+
+================== PROGRAME EXITED +=====================

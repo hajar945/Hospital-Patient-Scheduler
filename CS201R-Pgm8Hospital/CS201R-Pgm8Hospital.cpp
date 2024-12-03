@@ -13,14 +13,18 @@
 #include <iostream>
 #include <limits>
 #include <map> 
+#include <string_view>
 
 
 using namespace std;
 
 int main() {
+    
 
-    ofstream transactionFile("transaction.txt", ios::app); // Reset the file on each run
-   
+    ofstream transactionFile;
+    transactionFile.open("transaction.txt", ios_base::out); // Reset the file on each run
+  
+
     // Get successfully processed patients
     queue<Patient> patients = processPatients("patient.csv", transactionFile);
 
@@ -35,8 +39,8 @@ int main() {
     }
 
     cout << "Processing complete. Check transactions.txt for results." << endl;
-    
-    menu1();
+
+    menu1(transactionFile);
     transactionFile.close();
     return 0;
 }
