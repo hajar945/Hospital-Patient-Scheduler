@@ -21,8 +21,7 @@ Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
 Regular patient Donald Duck [019] added to the Heart Clinic waiting room
 Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
 Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
-Regular patient Yogo Slavia [0112] added to the Plastic Surgery Clinic waiting room
-Critical patient Yo Mama [03492] added to the Heart Clinic waiting room
+Regular patient Heart Guy [3232323232323] added to the Heart Clinic waiting room
 Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
 Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
 Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
