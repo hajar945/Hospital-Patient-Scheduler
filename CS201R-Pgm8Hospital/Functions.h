@@ -33,29 +33,3 @@ void menu2(const string& clinicName, ofstream& transactionFile);
 
 
 #endif
-
-
-
-
-
-
-/*
-
-queue<Patient> processPatients(const string& inputFile, ofstream& transFile);
-bool isNumeric(const string& ssn);
-void logTransaction(ofstream& transFile, const string& message);
-
-string convertClinicName(const string& abbreviation);
-void menu1();
-void displayClinicMenuOptions();
-
-void addNewPatient(const string& clinicName, ofstream& transFile);
-void addCriticalPatient(const string& clinicName, const string& transactionFile);
-
-
-void displayQueue(const string& clinicName);
-void menu2(const string& clinicName, ofstream& transactionFile);
-
-
-
-*/

@@ -33,9 +33,69 @@ Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
 Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
 Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
 
-================== PULMONARY CLINIC WAS SELECTED =====================
-Regular Patient Yosemite Sam was taken to the Pulmonary Clinic operating room
-Regular Patient Johnny Depp was taken to the Pulmonary Clinic operating room
-Regular Patient Lady Gaga was taken to the Pulmonary Clinic operating room
+================== HEART CLINIC WAS SELECTED =====================
+
+Heart ClinicEND OF DAY REPORT:
+Heart Clinic Patient (Regular): Bernie Sanders was added to the waiting room.
+Heart Clinic Patient (Regular): Sean Connery was added to the waiting room.
+Heart Clinic Patient (Regular): Spongebob Squarepants was added to the waiting room.
+Heart Clinic Patient (Regular): Betty Boop was added to the waiting room.
+Heart Clinic Patient (Regular): Pink Panther was added to the waiting room.
+Heart Clinic Patient (Regular): Jennifer Lopez was added to the waiting room.
+Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
+Heart Clinic Patient (Regular): First HeartGUy was added to the waiting room.
+
+Plastic Surgery ClinicEND OF DAY REPORT:
+Plastic Surgery Clinic Patient (Regular): Bugs Bunny was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Beyonce Knowles was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Britney Spears was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Charlie Brown was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Drake  was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
+
+Pulmonary ClinicEND OF DAY REPORT:
+Pulmonary Clinic Patient (Regular): Yosemite Sam was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Johnny Depp was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Lady Gaga was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Jackie Chan was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Mariah Carey was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Brad Pitt was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Will Smith was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
+SUCCESS: Added new patient - First HeartGUy SSN: 349949
+
+Heart ClinicEND OF DAY REPORT:
+Heart Clinic Patient (Regular): Bernie Sanders was added to the waiting room.
+Heart Clinic Patient (Regular): Sean Connery was added to the waiting room.
+Heart Clinic Patient (Regular): Spongebob Squarepants was added to the waiting room.
+Heart Clinic Patient (Regular): Betty Boop was added to the waiting room.
+Heart Clinic Patient (Regular): Pink Panther was added to the waiting room.
+Heart Clinic Patient (Regular): Jennifer Lopez was added to the waiting room.
+Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
+Heart Clinic Patient (Regular): First HeartGUy was added to the waiting room.
+Heart Clinic Patient (Regular): Second HeartPatient was added to the waiting room.
+
+Plastic Surgery ClinicEND OF DAY REPORT:
+Plastic Surgery Clinic Patient (Regular): Bugs Bunny was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Beyonce Knowles was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Britney Spears was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Charlie Brown was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Drake  was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
+
+Pulmonary ClinicEND OF DAY REPORT:
+Pulmonary Clinic Patient (Regular): Yosemite Sam was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Johnny Depp was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Lady Gaga was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Jackie Chan was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Mariah Carey was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Brad Pitt was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Will Smith was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
+SUCCESS: Added new patient - Second HeartPatient SSN: 93490
 
 ================== PROGRAM EXITED =====================
