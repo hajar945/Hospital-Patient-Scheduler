@@ -182,8 +182,10 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
     cin >> SSN;
 
     // Validate SSN
-    if (SSN.empty() || !isNumeric(SSN)) {
-        cout << "ERROR: Invalid SSN. Operation canceled." << endl;
+    if (!isNumeric(SSN)) {
+        cout << "ERROR: Invalid SSN. SSN must be numeric. Operation canceled." << endl;
+        transFile << "ERROR: Invalid SSN. SSN must be numeric. Operation canceled." << endl;
+
         return;
     }
 
@@ -200,7 +202,7 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
     }
 
     // Log the transaction
-    logTransaction(transFile, "SUCCESS: Added new patient - " + firstName + " " + lastName + " SSN: " + SSN);
+    transFile << "SUCCESS: Added new patient - " << firstName << " " << lastName << " SSN: " << SSN << endl;
 
 
     // Confirm patient information
@@ -235,6 +237,8 @@ void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
         (clinicName == "Pulmonary Clinic" && pulmonaryCount >= maxCapacity) ||
         (clinicName == "Plastic Surgery Clinic" && plasticSurgeryCount >= maxCapacity)) {
         cout << "ERROR: " << clinicName << " is full. Cannot add more patients." << endl;
+        transFile << "ERROR: " << clinicName << " is full. Cannot add more patients." << endl;
+
         return;
     }
 
@@ -248,7 +252,10 @@ void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
     cin >> SSN;
 
     if (!isNumeric(SSN)) {
-        cout << "ERROR: Invalid SSN. Operation canceled." << endl;
+        cout << "ERROR: Invalid SSN. SSN must be numeric. Operation canceled." << endl;
+        transFile << "ERROR: Invalid SSN. SSN must be numeric. Operation canceled." << endl;
+
+
         return;
     }
 
@@ -268,6 +275,9 @@ void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
      }
      */
      // Confirm patient addition
+
+    transFile << "SUCCESS: Added Critical patient - " << firstName << " " << lastName << " SSN: " << SSN << endl;
+
     cout << "\nCritical Patient Added: " << firstName << " " << lastName
         << " [" << SSN << "] to " << clinicName << endl;
     cout << "\nPress any key to return to the clinic menu...";
@@ -288,8 +298,8 @@ void Clinic::operatePatient(const string& clinicName, ofstream& transFile) {
             cout << p.clinicName << " Critical Patient: " << p.firstName << " " << p.lastName
                 << " was taken to the operating room.\n";
             if (transFile.is_open()) {
-                transFile << "Moved Critical Patient to Operation Room: "
-                    << p.firstName << " " << p.lastName << endl;
+                transFile << "Critical Patient " << p.firstName << " " << p.lastName << " was taken to the " << p.clinicName
+                    << " operating room\n";
             }
         }
         else {
@@ -308,8 +318,8 @@ void Clinic::operatePatient(const string& clinicName, ofstream& transFile) {
             cout << p.clinicName << " Regular Patient: " << p.firstName << " " << p.lastName
                 << " was taken to the operating room.\n";
             if (transFile.is_open()) {
-                transFile << "Moved Regular Patient to Operation Room: "
-                    << p.firstName << " " << p.lastName << endl;
+                transFile << "Regular Patient " << p.firstName << " " << p.lastName << " was taken to the " << p.clinicName
+                    << " operating room\n";
             }
         }
         else {
@@ -334,11 +344,98 @@ void Clinic::operatePatient(const string& clinicName, ofstream& transFile) {
     }
     else {
         cout << "No patients found in " << clinicName << " for operation.\n";
+        transFile << "No patients found in " << clinicName << " for operation.\n";
+
     }
 }
 
 
 
+
+// Function to cancel a patient
+void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const map<string, Clinic*>& allClinics) {
+    string SSN;
+    cout << "Enter SSN of the patient to cancel: ";
+    cin >> SSN;
+
+    bool patientFound = false;
+    string patientName;
+
+    // Search for the patient in regular patients
+    queue<Patient> tempRegular;
+    while (!regularPatients.empty()) {
+        Patient p = regularPatients.front();
+        regularPatients.pop();
+        if (p.SSN == SSN) {
+            if (p.clinicName == clinicName) { // Check if the SSN matches the selected clinic
+                patientName = p.firstName + " " + p.lastName;
+                patientFound = true;
+                // Log cancellation
+                if (transFile.is_open()) {
+                    transFile << "CANCEL: Patient " << patientName << " [" << SSN << "] cancelled from the queue of " << clinicName << ".\n";
+                }
+                cout << endl << clinicName << " Patient " << patientName << " [" << SSN << "] was removed from the waiting list.\n";
+                continue; // Skip adding this patient back to the queue
+            }
+            tempRegular.push(p); // Add back to the queue
+            continue;
+           /* else {
+                // cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
+                if (transFile.is_open()) {
+                    transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
+                    cout << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
+                    
+                }*/
+
+            
+            
+        }
+        tempRegular.push(p);
+    }
+    regularPatients = tempRegular;
+
+    // Search for the patient in critical patients
+    queue<Patient> tempCritical;
+    while (!criticalPatients.empty()) {
+        Patient p = criticalPatients.front();
+        criticalPatients.pop();
+        if (p.SSN == SSN) {
+            if (p.clinicName == clinicName) { // Check if the SSN matches the selected clinic
+                patientName = p.firstName + " " + p.lastName;
+                patientFound = true;
+                // Log cancellation
+                if (transFile.is_open()) {
+                    transFile << "CANCEL: Patient " << patientName << " [" << SSN << "] cancelled from the queue of " << clinicName << ".\n";
+                }
+                cout << endl << clinicName << " Patient " << patientName << " [" << SSN << "] was removed from the waiting list.\n";
+                continue; // Skip adding this patient back to the queue
+            }
+            else {
+                //cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
+                if (transFile.is_open()) {
+                    transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
+                    cout << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
+
+                }
+                tempCritical.push(p); // Add back to the queue
+                continue;
+            }
+        }
+        tempCritical.push(p);
+    }
+    criticalPatients = tempCritical;
+
+    // If patient not found in either queue, print the message
+    if (!patientFound) {
+        //transFile << "Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
+      //  transFile << "ERROR: Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
+
+        cout << "Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
+      /*  if (transFile.is_open()) {
+            transFile << "ERROR: Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
+        }*/
+    }
+}
 
 
 
@@ -393,82 +490,6 @@ void Clinic::displayQueue(const string& clinicName) const {
 }
 
 
-// Function to cancel a patient
-void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const map<string, Clinic*>& allClinics) {
-    string SSN;
-    cout << "Enter SSN of the patient to cancel: ";
-    cin >> SSN;
-
-    bool patientFound = false;
-    string patientName;
-
-    // Search for the patient in regular patients
-    queue<Patient> tempRegular;
-    while (!regularPatients.empty()) {
-        Patient p = regularPatients.front();
-        regularPatients.pop();
-        if (p.SSN == SSN) {
-            if (p.clinicName == clinicName) { // Check if the SSN matches the selected clinic
-                patientName = p.firstName + " " + p.lastName;
-                patientFound = true;
-                // Log cancellation
-                if (transFile.is_open()) {
-                    transFile << "CANCEL: Patient " << patientName << " [" << SSN << "] cancelled from the queue of " << clinicName << ".\n";
-                }
-                cout << endl << clinicName << " Patient " << patientName << " [" << SSN << "] was removed from the waiting list.\n";
-                continue; // Skip adding this patient back to the queue
-            }
-            else {
-                // cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
-                if (transFile.is_open()) {
-                    transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
-                }
-                tempRegular.push(p); // Add back to the queue
-                continue;
-            }
-        }
-        tempRegular.push(p);
-    }
-    regularPatients = tempRegular;
-
-    // Search for the patient in critical patients
-    queue<Patient> tempCritical;
-    while (!criticalPatients.empty()) {
-        Patient p = criticalPatients.front();
-        criticalPatients.pop();
-        if (p.SSN == SSN) {
-            if (p.clinicName == clinicName) { // Check if the SSN matches the selected clinic
-                patientName = p.firstName + " " + p.lastName;
-                patientFound = true;
-                // Log cancellation
-                if (transFile.is_open()) {
-                    transFile << "CANCEL: Patient " << patientName << " [" << SSN << "] cancelled from the queue of " << clinicName << ".\n";
-                }
-                cout << endl << clinicName << " Patient " << patientName << " [" << SSN << "] was removed from the waiting list.\n";
-                continue; // Skip adding this patient back to the queue
-            }
-            else {
-                //cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
-                if (transFile.is_open()) {
-                    transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
-                }
-                tempCritical.push(p); // Add back to the queue
-                continue;
-            }
-        }
-        tempCritical.push(p);
-    }
-    criticalPatients = tempCritical;
-
-    // If patient not found in either queue, print the message
-    if (!patientFound) {
-        cout << "Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
-        if (transFile.is_open()) {
-            transFile << "ERROR: Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
-        }
-    }
-}
-
 
 
 void displayClinicMenu() {
@@ -499,24 +520,24 @@ void menu1(ofstream& transactionFile) {
 
         switch (choice) {
         case 1:
-            transactionFile << "\n================== HEART CLINIC WAS SELECTED +=====================\n";
+            transactionFile << "\n================== HEART CLINIC WAS SELECTED =====================\n";
             menu2("Heart Clinic", transactionFile);
            
             break;
         case 2:
-            transactionFile << "\n================== PULMONARY CLINIC WAS SELECTED +=====================\n";
+            transactionFile << "\n================== PULMONARY CLINIC WAS SELECTED =====================\n";
 
             menu2("Pulmonary Clinic", transactionFile);
 
             break;
         case 3:
-            transactionFile << "\n================== PLASTIC SURGERY CLINIC WAS SELECTED +=====================\n";
+            transactionFile << "\n================== PLASTIC SURGERY CLINIC WAS SELECTED =====================\n";
 
             menu2("Plastic Surgery Clinic", transactionFile);
 
             break;
         case 4:
-            transactionFile << "\n================== PROGRAME EXITED +=====================\n";
+            transactionFile << "\n================== PROGRAM EXITED =====================\n";
 
             std::cout << "\nExiting the program..." << std::endl;
 

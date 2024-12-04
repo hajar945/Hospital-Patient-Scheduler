@@ -27,31 +27,11 @@ Regular patient Donald Duck [019] added to the Heart Clinic waiting room
 Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
 Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
 
-================== PLASTIC SURGERY CLINIC WAS SELECTED +=====================
-Transaction: SUCCESS: Added new patient - PLSASTIC REUGLAR SSN: 7684723
-Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
-Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
-Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
-Regular patient Johnny Depp [004] added to the Pulmonary Clinic waiting room
-Regular patient Lady Gaga [005] added to the Pulmonary Clinic waiting room
-Regular patient Beyonce Knowles [006] added to the Plastic Surgery Clinic waiting room
-Regular patient Sean Connery [007] added to the Heart Clinic waiting room
-Regular patient Britney Spears [021] added to the Plastic Surgery Clinic waiting room
-Regular patient Spongebob Squarepants [008] added to the Heart Clinic waiting room
-Regular patient Betty Boop [009] added to the Heart Clinic waiting room
-Regular patient Jackie Chan [010] added to the Pulmonary Clinic waiting room
-Regular patient Mariah Carey [011] added to the Pulmonary Clinic waiting room
-Regular patient Brad Pitt [012] added to the Pulmonary Clinic waiting room
-Regular patient Will Smith [013] added to the Pulmonary Clinic waiting room
-Regular patient Pink Panther [014] added to the Heart Clinic waiting room
-Regular patient Charlie Brown [015] added to the Plastic Surgery Clinic waiting room
-Regular patient Drake  [016] added to the Plastic Surgery Clinic waiting room
-Regular patient Ariana Grande [016] added to the Pulmonary Clinic waiting room
-Regular patient Jennifer Lopez [017] added to the Heart Clinic waiting room
-Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
-Regular patient Donald Duck [019] added to the Heart Clinic waiting room
-Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
-Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
-Regular patient PLSASTIC REUGLAR [7684723] added to the Plastic Surgery Clinic waiting room
+================== PLASTIC SURGERY CLINIC WAS SELECTED =====================
+Regular Patient Bugs Bunny was taken to the Plastic Surgery Clinic operating room
+Regular Patient Beyonce Knowles was taken to the Plastic Surgery Clinic operating room
+Regular Patient Britney Spears was taken to the Plastic Surgery Clinic operating room
+CANCEL: Patient Drake  [016] cancelled from the queue of Plastic Surgery Clinic.
+CANCEL: Patient Charlie Brown [015] cancelled from the queue of Plastic Surgery Clinic.
 
-================== PROGRAME EXITED +=====================
+================== PROGRAM EXITED =====================
