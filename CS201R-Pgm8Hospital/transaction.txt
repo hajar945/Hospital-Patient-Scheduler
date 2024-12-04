@@ -3,35 +3,39 @@ Transaction: ERROR: Invalid SSN in line: PSC,Popeye,,ERR
 Transaction: ERROR: Clinic full for line: PC,Velma,Dinkey,222
 Transaction: ERROR: Clinic full for line: PC,Patrick,Star,434
 Transaction: 
-Regular patient Yosemite Sam [001] added to the Pulmonary Clinic waiting room
-Regular patient Bernie Sanders [002] added to the Heart Clinic waiting room
-Regular patient Bugs Bunny [003] added to the Plastic Surgery Clinic waiting room
-Regular patient Johnny Depp [004] added to the Pulmonary Clinic waiting room
-Regular patient Lady Gaga [005] added to the Pulmonary Clinic waiting room
-Regular patient Beyonce Knowles [006] added to the Plastic Surgery Clinic waiting room
-Regular patient Sean Connery [007] added to the Heart Clinic waiting room
-Regular patient Britney Spears [021] added to the Plastic Surgery Clinic waiting room
-Regular patient Spongebob Squarepants [008] added to the Heart Clinic waiting room
-Regular patient Betty Boop [009] added to the Heart Clinic waiting room
-Regular patient Jackie Chan [010] added to the Pulmonary Clinic waiting room
-Regular patient Mariah Carey [011] added to the Pulmonary Clinic waiting room
-Regular patient Brad Pitt [012] added to the Pulmonary Clinic waiting room
-Regular patient Will Smith [013] added to the Pulmonary Clinic waiting room
-Regular patient Pink Panther [014] added to the Heart Clinic waiting room
-Regular patient Charlie Brown [015] added to the Plastic Surgery Clinic waiting room
-Regular patient Drake  [016] added to the Plastic Surgery Clinic waiting room
-Regular patient Ariana Grande [016] added to the Pulmonary Clinic waiting room
-Regular patient Jennifer Lopez [017] added to the Heart Clinic waiting room
-Regular patient Justin Bieber [018] added to the Pulmonary Clinic waiting room
-Regular patient Donald Duck [019] added to the Heart Clinic waiting room
-Regular patient Rihanna  [020] added to the Plastic Surgery Clinic waiting room
-Regular patient Scooby Doo [111] added to the Pulmonary Clinic waiting room
 
-================== PLASTIC SURGERY CLINIC WAS SELECTED =====================
-Regular Patient Bugs Bunny was taken to the Plastic Surgery Clinic operating room
-Regular Patient Beyonce Knowles was taken to the Plastic Surgery Clinic operating room
-Regular Patient Britney Spears was taken to the Plastic Surgery Clinic operating room
-CANCEL: Patient Drake  [016] cancelled from the queue of Plastic Surgery Clinic.
-CANCEL: Patient Charlie Brown [015] cancelled from the queue of Plastic Surgery Clinic.
+Heart Clinic END OF DAY REPORT:
+Heart Clinic Patient (Regular): Bernie Sanders was added to the waiting room.
+Heart Clinic Patient (Regular): Sean Connery was added to the waiting room.
+Heart Clinic Patient (Regular): Spongebob Squarepants was added to the waiting room.
+Heart Clinic Patient (Regular): Betty Boop was added to the waiting room.
+Heart Clinic Patient (Regular): Pink Panther was added to the waiting room.
+Heart Clinic Patient (Regular): Jennifer Lopez was added to the waiting room.
+Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
+
+Plastic Surgery Clinic END OF DAY REPORT:
+Plastic Surgery Clinic Patient (Regular): Bugs Bunny was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Beyonce Knowles was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Britney Spears was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Charlie Brown was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Drake  was added to the waiting room.
+Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
+
+Pulmonary Clinic END OF DAY REPORT:
+Pulmonary Clinic Patient (Regular): Yosemite Sam was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Johnny Depp was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Lady Gaga was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Jackie Chan was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Mariah Carey was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Brad Pitt was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Will Smith was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
+Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
+
+================== PULMONARY CLINIC WAS SELECTED =====================
+Regular Patient Yosemite Sam was taken to the Pulmonary Clinic operating room
+Regular Patient Johnny Depp was taken to the Pulmonary Clinic operating room
+Regular Patient Lady Gaga was taken to the Pulmonary Clinic operating room
 
 ================== PROGRAM EXITED =====================

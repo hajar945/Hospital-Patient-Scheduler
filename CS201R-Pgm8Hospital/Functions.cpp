@@ -36,57 +36,57 @@ bool isNumeric(const string& ssn) {
 }
 
 // Function to log transactions
+// Function to log transactions
+// Function to log transactions
 void logTransaction(ofstream& transFile, const string& message) {
     if (transFile.is_open()) {
-         transFile << "Transaction: " << message << endl;
+        transFile << "Transaction: " << message << endl;
         transFile.flush();  // Ensure immediate writing
-        
-        if (message.find("ERROR") != string::npos) {
 
+        if (message.find("ERROR") != string::npos) {
             return;
         }
     }
     else {
         cout << "Error: Transaction file not open for logging!" << endl;
     }
-    
-    // Print all regular patients first
-    queue<Patient> tempRegular = regularPatients;  // Temporary queue for regular patients
+
+    // Print patients for each clinic only once
+    map<string, vector<Patient>> clinicPatients;  // Map to group patients by clinic
+
+    // Group regular patients by clinic
+    queue<Patient> tempRegular = regularPatients;
     while (!tempRegular.empty()) {
         Patient p = tempRegular.front();
         tempRegular.pop();
-
-        string status = "Regular";
-        // Log the patient info
-        if (transFile.is_open()) {
-            //  transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
-            transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
-
-        }
-        else {
-            cout << "Error: Transaction file not open for logging!" << endl;
-        }
+        clinicPatients[p.clinicName].push_back(p);
     }
 
-    // Print all critical patients next
-    queue<Patient> tempCritical = criticalPatients;  // Temporary queue for critical patients
+    // Group critical patients by clinic
+    queue<Patient> tempCritical = criticalPatients;
     while (!tempCritical.empty()) {
         Patient p = tempCritical.front();
         tempCritical.pop();
+        clinicPatients[p.clinicName].push_back(p);
+    }
 
-        string status = "Critical";
-        // Log the patient info
-        if (transFile.is_open()) {
-            //transFile << "Patient: " << p.firstName << " " << p.lastName << ", SSN: " << p.SSN << ", Status: " << status << endl;
-            transFile << status << " patient " << p.firstName << " " << p.lastName << " [" << p.SSN << "] added to the " << p.clinicName << " waiting room\n";
-        }
-        else {
-            cout << "Error: Transaction file not open for logging!" << endl;
+    // Now print the patients grouped by clinic
+    for (auto& clinic : clinicPatients) {
+        string clinicName = clinic.first;
+        transFile << "\n" << clinicName << " END OF DAY REPORT:\n";
+
+        for (auto& p : clinic.second) {
+            if (p.isCritical) {
+                transFile << clinicName << " Patient (Critical): " << p.firstName << " " << p.lastName
+                    << " was added to the waiting room.\n";
+            }
+            else {
+                transFile << clinicName << " Patient (Regular): " << p.firstName << " " << p.lastName
+                    << " was added to the waiting room.\n";
+            }
         }
     }
 }
-
-
 
 // Function to process patients from CSV file and update the queue
 queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
@@ -379,16 +379,16 @@ void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const 
             }
             tempRegular.push(p); // Add back to the queue
             continue;
-           /* else {
-                // cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
-                if (transFile.is_open()) {
-                    transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
-                    cout << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
-                    
-                }*/
+            /* else {
+                 // cout << "Selected patient is found in " << p.clinicName << ", not " << clinicName << ".\n";
+                 if (transFile.is_open()) {
+                     transFile << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
+                     cout << "ERROR: Patient with SSN " << SSN << " found in " << p.clinicName << ", not " << clinicName << ".\n";
 
-            
-            
+                 }*/
+
+
+
         }
         tempRegular.push(p);
     }
@@ -431,9 +431,9 @@ void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const 
       //  transFile << "ERROR: Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
 
         cout << "Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
-      /*  if (transFile.is_open()) {
-            transFile << "ERROR: Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
-        }*/
+        /*  if (transFile.is_open()) {
+              transFile << "ERROR: Patient with SSN " << SSN << " does not exist in " << clinicName << ".\n";
+          }*/
     }
 }
 
@@ -522,7 +522,7 @@ void menu1(ofstream& transactionFile) {
         case 1:
             transactionFile << "\n================== HEART CLINIC WAS SELECTED =====================\n";
             menu2("Heart Clinic", transactionFile);
-           
+
             break;
         case 2:
             transactionFile << "\n================== PULMONARY CLINIC WAS SELECTED =====================\n";
