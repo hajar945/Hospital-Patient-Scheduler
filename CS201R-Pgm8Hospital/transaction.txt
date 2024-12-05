@@ -2,100 +2,41 @@ Transaction: ERROR: Invalid clinic name in line: ERR,Lady,Gaga,999
 Transaction: ERROR: Invalid SSN in line: PSC,Popeye,,ERR
 Transaction: ERROR: Clinic full for line: PC,Velma,Dinkey,222
 Transaction: ERROR: Clinic full for line: PC,Patrick,Star,434
-Transaction: 
-
-Heart Clinic END OF DAY REPORT:
-Heart Clinic Patient (Regular): Bernie Sanders was added to the waiting room.
-Heart Clinic Patient (Regular): Sean Connery was added to the waiting room.
-Heart Clinic Patient (Regular): Spongebob Squarepants was added to the waiting room.
-Heart Clinic Patient (Regular): Betty Boop was added to the waiting room.
-Heart Clinic Patient (Regular): Pink Panther was added to the waiting room.
-Heart Clinic Patient (Regular): Jennifer Lopez was added to the waiting room.
-Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
-
-Plastic Surgery Clinic END OF DAY REPORT:
-Plastic Surgery Clinic Patient (Regular): Bugs Bunny was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Beyonce Knowles was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Britney Spears was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Charlie Brown was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Drake  was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
-
-Pulmonary Clinic END OF DAY REPORT:
-Pulmonary Clinic Patient (Regular): Yosemite Sam was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Johnny Depp was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Lady Gaga was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Jackie Chan was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Mariah Carey was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Brad Pitt was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Will Smith was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
 
 ================== HEART CLINIC WAS SELECTED =====================
-
-Heart ClinicEND OF DAY REPORT:
-Heart Clinic Patient (Regular): Bernie Sanders was added to the waiting room.
-Heart Clinic Patient (Regular): Sean Connery was added to the waiting room.
-Heart Clinic Patient (Regular): Spongebob Squarepants was added to the waiting room.
-Heart Clinic Patient (Regular): Betty Boop was added to the waiting room.
-Heart Clinic Patient (Regular): Pink Panther was added to the waiting room.
-Heart Clinic Patient (Regular): Jennifer Lopez was added to the waiting room.
-Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
-Heart Clinic Patient (Regular): First HeartGUy was added to the waiting room.
-
-Plastic Surgery ClinicEND OF DAY REPORT:
-Plastic Surgery Clinic Patient (Regular): Bugs Bunny was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Beyonce Knowles was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Britney Spears was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Charlie Brown was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Drake  was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
-
-Pulmonary ClinicEND OF DAY REPORT:
-Pulmonary Clinic Patient (Regular): Yosemite Sam was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Johnny Depp was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Lady Gaga was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Jackie Chan was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Mariah Carey was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Brad Pitt was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Will Smith was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
-SUCCESS: Added new patient - First HeartGUy SSN: 349949
-
-Heart ClinicEND OF DAY REPORT:
-Heart Clinic Patient (Regular): Bernie Sanders was added to the waiting room.
-Heart Clinic Patient (Regular): Sean Connery was added to the waiting room.
-Heart Clinic Patient (Regular): Spongebob Squarepants was added to the waiting room.
-Heart Clinic Patient (Regular): Betty Boop was added to the waiting room.
-Heart Clinic Patient (Regular): Pink Panther was added to the waiting room.
-Heart Clinic Patient (Regular): Jennifer Lopez was added to the waiting room.
-Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
-Heart Clinic Patient (Regular): First HeartGUy was added to the waiting room.
-Heart Clinic Patient (Regular): Second HeartPatient was added to the waiting room.
-
-Plastic Surgery ClinicEND OF DAY REPORT:
-Plastic Surgery Clinic Patient (Regular): Bugs Bunny was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Beyonce Knowles was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Britney Spears was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Charlie Brown was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Drake  was added to the waiting room.
-Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
-
-Pulmonary ClinicEND OF DAY REPORT:
-Pulmonary Clinic Patient (Regular): Yosemite Sam was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Johnny Depp was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Lady Gaga was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Jackie Chan was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Mariah Carey was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Brad Pitt was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Will Smith was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Ariana Grande was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Justin Bieber was added to the waiting room.
-Pulmonary Clinic Patient (Regular): Scooby Doo was added to the waiting room.
-SUCCESS: Added new patient - Second HeartPatient SSN: 93490
+SUCCESS: Added new patient - ggd fgdgddg SSN: 442
 
 ================== PROGRAM EXITED =====================
+Transaction: 
+
+ END OF DAY REPORT:
+Heart Clinic Patient (Regular): Bernie Sanders [002]
+Heart Clinic Patient (Regular): Sean Connery [007]
+Heart Clinic Patient (Regular): Spongebob Squarepants [008]
+Heart Clinic Patient (Regular): Betty Boop [009]
+Heart Clinic Patient (Regular): Pink Panther [014]
+Heart Clinic Patient (Regular): Jennifer Lopez [017]
+Heart Clinic Patient (Regular): Donald Duck [019]
+
+ END OF DAY REPORT:
+Invalid Clinic Patient (Regular): ggd fgdgddg [442]
+
+ END OF DAY REPORT:
+Pulmonary Clinic Patient (Regular): Yosemite Sam [001]
+Pulmonary Clinic Patient (Regular): Johnny Depp [004]
+Pulmonary Clinic Patient (Regular): Lady Gaga [005]
+Pulmonary Clinic Patient (Regular): Jackie Chan [010]
+Pulmonary Clinic Patient (Regular): Mariah Carey [011]
+Pulmonary Clinic Patient (Regular): Brad Pitt [012]
+Pulmonary Clinic Patient (Regular): Will Smith [013]
+Pulmonary Clinic Patient (Regular): Ariana Grande [016]
+Pulmonary Clinic Patient (Regular): Justin Bieber [018]
+Pulmonary Clinic Patient (Regular): Scooby Doo [111]
+
+ END OF DAY REPORT:
+Plastic Surgery Clinic Patient (Regular): Bugs Bunny [003]
+Plastic Surgery Clinic Patient (Regular): Beyonce Knowles [006]
+Plastic Surgery Clinic Patient (Regular): Britney Spears [021]
+Plastic Surgery Clinic Patient (Regular): Charlie Brown [015]
+Plastic Surgery Clinic Patient (Regular): Drake  [016]
+Plastic Surgery Clinic Patient (Regular): Rihanna  [020]

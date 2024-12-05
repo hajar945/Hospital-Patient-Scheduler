@@ -50,7 +50,7 @@ void logTransaction(ofstream& transFile, const string& message) {
     else {
         cout << "Error: Transaction file not open for logging!" << endl;
     }
-
+    /*
     // Group regular patients by clinic
     queue<Patient> tempRegular = regularPatients;
     while (!tempRegular.empty()) {
@@ -66,16 +66,21 @@ void logTransaction(ofstream& transFile, const string& message) {
         tempCritical.pop();
         clinicPatients[p.clinicName].push_back(p);
     }
+    */
 
     // Now print the patients grouped by clinic
     for (auto& clinic : clinicPatients) { // Loop through each clinic in the clinicPatients map
         string clinicName = clinic.first;
+
         transFile << "\n" << clinicName << " END OF DAY REPORT:\n";
+        transFile << "Clinic Patient's size: " << clinic.second.size() << endl;
+        transFile << "Clinic's size: " << clinicPatients.size() << endl;
 
         for (auto& p : clinic.second) {
             if (p.isCritical) {
                 transFile << clinicName << " Patient (Critical): " << p.firstName << " " << p.lastName
                     << " was added to the waiting room.\n";
+
             }
             else {
                 transFile << clinicName << " Patient (Regular): " << p.firstName << " " << p.lastName
@@ -129,6 +134,7 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
 
         // Add to the appropriate queue
         regularPatients.push(patient);
+        clinicPatients[clinicName].push_back(patient);
 
         if (fullClinicName == "Heart Clinic") heartCount++;
         else if (fullClinicName == "Pulmonary Clinic") pulmonaryCount++;
@@ -197,7 +203,7 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
         cout << "Error opening transaction file for appending!" << endl;
         return;
     }
-    else {
+    /*else {
 
         // Group regular patients by clinic
         queue<Patient> tempRegular = regularPatients;
@@ -222,7 +228,7 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
             }
         }
 
-    }
+    }*/
 
   
     // Log the transaction
@@ -287,6 +293,7 @@ void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
     Patient criticalPatient = { clinicName, firstName, lastName, SSN };
     criticalPatients.push(criticalPatient);
     patients.push(criticalPatient);
+    clinicPatients[clinicName].push_back(criticalPatient);
 
     transFile << "SUCCESS: Added Critical patient - " << firstName << " " << lastName << " SSN: " << SSN << endl;
 
@@ -353,6 +360,7 @@ void Clinic::operatePatient(const string& clinicName, ofstream& transFile) {
             }
         }
         patients = tempPatients;
+
     }
     else {
         cout << "No patients found in " << clinicName << " for operation.\n";
@@ -526,6 +534,8 @@ void menu1(ofstream& transactionFile) {
             transactionFile << "\n================== PROGRAM EXITED =====================\n";
 
             cout << "\nExiting the program..." << endl;
+            logTransaction(transactionFile, ""); //outside while loop to avoid repition of reading CSV
+
 
             transactionFile.flush();  // Ensure all data is written
             transactionFile.close(); // Close file when done
