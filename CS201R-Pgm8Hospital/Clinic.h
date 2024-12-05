@@ -26,6 +26,7 @@ struct Patient {
 // Clinic class to manage patients
 class Clinic {
 private:
+
     string clinicName;
     queue<Patient> patientQueue;
 

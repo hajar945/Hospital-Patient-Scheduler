@@ -1,45 +1,459 @@
+FROM CSV - Yosemite Sam Pulmonary Clinic
+
+FROM CSV - Bernie Sanders Heart Clinic
+
+FROM CSV - Bugs Bunny Plastic Surgery Clinic
+
+FROM CSV - Johnny Depp Pulmonary Clinic
+
+FROM CSV - Lady Gaga Pulmonary Clinic
+
+FROM CSV - Beyonce Knowles Plastic Surgery Clinic
+
+FROM CSV - Sean Connery Heart Clinic
+
 Transaction: ERROR: Invalid clinic name in line: ERR,Lady,Gaga,999
+ERROR - Invalid clinic name in line ERR,Lady,Gaga,999
+
+FROM CSV - Britney Spears Plastic Surgery Clinic
+
+FROM CSV - Spongebob Squarepants Heart Clinic
+
+FROM CSV - Betty Boop Heart Clinic
+
+FROM CSV - Jackie Chan Pulmonary Clinic
+
+FROM CSV - Mariah Carey Pulmonary Clinic
+
+FROM CSV - Brad Pitt Pulmonary Clinic
+
+FROM CSV - Will Smith Pulmonary Clinic
+
 Transaction: ERROR: Invalid SSN in line: PSC,Popeye,,ERR
+ERROR - Invalid SSN in line PSC,Popeye,,ERR
+
+FROM CSV - Pink Panther Heart Clinic
+
+FROM CSV - Charlie Brown Plastic Surgery Clinic
+
+FROM CSV - Drake  Plastic Surgery Clinic
+
+FROM CSV - Ariana Grande Pulmonary Clinic
+
+FROM CSV - Jennifer Lopez Heart Clinic
+
+FROM CSV - Justin Bieber Pulmonary Clinic
+
+FROM CSV - Donald Duck Heart Clinic
+
+FROM CSV - Rihanna  Plastic Surgery Clinic
+
+FROM CSV - Scooby Doo Pulmonary Clinic
+
 Transaction: ERROR: Clinic full for line: PC,Velma,Dinkey,222
+ERROR - Pulmonary Clinic is full. Velma Dinkey can not be added.
+
 Transaction: ERROR: Clinic full for line: PC,Patrick,Star,434
+ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
+
 Transaction: 
 
-================== HEART CLINIC WAS SELECTED =====================
-SUCCESS: Added new patient - MISTER KRABS SSN: 2333
-
 ================== PLASTIC SURGERY CLINIC WAS SELECTED =====================
-SUCCESS: Added new patient - Plastic KRABS SSN: 0053
+Plastic Surgery Clinic Patient (Regular): Larry Lobster was added to the waiting room.
+
+SUCCESS: Added new patient - Larry Lobster SSN: 8348
+SUCCESS: Added Critical patient - Mister Krabs SSN: 912
+Plastic Surgery Clinic Patient (Critical): Mister Krabs was added to the waiting room.
+
+
+================== HEART CLINIC WAS SELECTED =====================
+Heart Clinic Patient (Regular): Squidward Tentacles was added to the waiting room.
+
+SUCCESS: Added new patient - Squidward Tentacles SSN: 923
+Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
+
+Regular Patient Bernie Sanders was taken to the Heart Clinic operating room
+END OF DAY REPORT BY CLINIC:
+Heart Clinic:
+  FROM CSV - Bernie Sanders Heart Clinic
+
+  FROM CSV - Sean Connery Heart Clinic
+
+  FROM CSV - Spongebob Squarepants Heart Clinic
+
+  FROM CSV - Betty Boop Heart Clinic
+
+  FROM CSV - Pink Panther Heart Clinic
+
+  FROM CSV - Jennifer Lopez Heart Clinic
+
+  FROM CSV - Donald Duck Heart Clinic
+
+  Heart Clinic Patient (Regular): Squidward Tentacles was added to the waiting room.
+
+  Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
+
+
+Invalid Clinic:
+  ERROR - Invalid clinic name in line ERR,Lady,Gaga,999
+
+
+Plastic Surgery Clinic:
+  FROM CSV - Bugs Bunny Plastic Surgery Clinic
+
+  FROM CSV - Beyonce Knowles Plastic Surgery Clinic
+
+  FROM CSV - Britney Spears Plastic Surgery Clinic
+
+  ERROR - Invalid SSN in line PSC,Popeye,,ERR
+
+  FROM CSV - Charlie Brown Plastic Surgery Clinic
+
+  FROM CSV - Drake  Plastic Surgery Clinic
+
+  FROM CSV - Rihanna  Plastic Surgery Clinic
+
+  Plastic Surgery Clinic Patient (Regular): Larry Lobster was added to the waiting room.
+
+  Plastic Surgery Clinic Patient (Critical): Mister Krabs was added to the waiting room.
+
+
+Pulmonary Clinic:
+  FROM CSV - Yosemite Sam Pulmonary Clinic
+
+  FROM CSV - Johnny Depp Pulmonary Clinic
+
+  FROM CSV - Lady Gaga Pulmonary Clinic
+
+  FROM CSV - Jackie Chan Pulmonary Clinic
+
+  FROM CSV - Mariah Carey Pulmonary Clinic
+
+  FROM CSV - Brad Pitt Pulmonary Clinic
+
+  FROM CSV - Will Smith Pulmonary Clinic
+
+  FROM CSV - Ariana Grande Pulmonary Clinic
+
+  FROM CSV - Justin Bieber Pulmonary Clinic
+
+  FROM CSV - Scooby Doo Pulmonary Clinic
+
+  ERROR - Pulmonary Clinic is full. Velma Dinkey can not be added.
+
+  ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
+
+
+Heart Clinic Regular Patient:  Sean Connery was taken to the operating room.
+
+Regular Patient Sean Connery was taken to the Heart Clinic operating room
+END OF DAY REPORT BY CLINIC:
+Heart Clinic:
+  FROM CSV - Bernie Sanders Heart Clinic
+
+  FROM CSV - Sean Connery Heart Clinic
+
+  FROM CSV - Spongebob Squarepants Heart Clinic
+
+  FROM CSV - Betty Boop Heart Clinic
+
+  FROM CSV - Pink Panther Heart Clinic
+
+  FROM CSV - Jennifer Lopez Heart Clinic
+
+  FROM CSV - Donald Duck Heart Clinic
+
+  Heart Clinic Patient (Regular): Squidward Tentacles was added to the waiting room.
+
+  Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Sean Connery was taken to the operating room.
+
+
+Invalid Clinic:
+  ERROR - Invalid clinic name in line ERR,Lady,Gaga,999
+
+
+Plastic Surgery Clinic:
+  FROM CSV - Bugs Bunny Plastic Surgery Clinic
+
+  FROM CSV - Beyonce Knowles Plastic Surgery Clinic
+
+  FROM CSV - Britney Spears Plastic Surgery Clinic
+
+  ERROR - Invalid SSN in line PSC,Popeye,,ERR
+
+  FROM CSV - Charlie Brown Plastic Surgery Clinic
+
+  FROM CSV - Drake  Plastic Surgery Clinic
+
+  FROM CSV - Rihanna  Plastic Surgery Clinic
+
+  Plastic Surgery Clinic Patient (Regular): Larry Lobster was added to the waiting room.
+
+  Plastic Surgery Clinic Patient (Critical): Mister Krabs was added to the waiting room.
+
+
+Pulmonary Clinic:
+  FROM CSV - Yosemite Sam Pulmonary Clinic
+
+  FROM CSV - Johnny Depp Pulmonary Clinic
+
+  FROM CSV - Lady Gaga Pulmonary Clinic
+
+  FROM CSV - Jackie Chan Pulmonary Clinic
+
+  FROM CSV - Mariah Carey Pulmonary Clinic
+
+  FROM CSV - Brad Pitt Pulmonary Clinic
+
+  FROM CSV - Will Smith Pulmonary Clinic
+
+  FROM CSV - Ariana Grande Pulmonary Clinic
+
+  FROM CSV - Justin Bieber Pulmonary Clinic
+
+  FROM CSV - Scooby Doo Pulmonary Clinic
+
+  ERROR - Pulmonary Clinic is full. Velma Dinkey can not be added.
+
+  ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
+
+
+Heart Clinic Regular Patient:  Spongebob Squarepants was taken to the operating room.
+
+Regular Patient Spongebob Squarepants was taken to the Heart Clinic operating room
+END OF DAY REPORT BY CLINIC:
+Heart Clinic:
+  FROM CSV - Bernie Sanders Heart Clinic
+
+  FROM CSV - Sean Connery Heart Clinic
+
+  FROM CSV - Spongebob Squarepants Heart Clinic
+
+  FROM CSV - Betty Boop Heart Clinic
+
+  FROM CSV - Pink Panther Heart Clinic
+
+  FROM CSV - Jennifer Lopez Heart Clinic
+
+  FROM CSV - Donald Duck Heart Clinic
+
+  Heart Clinic Patient (Regular): Squidward Tentacles was added to the waiting room.
+
+  Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Sean Connery was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Spongebob Squarepants was taken to the operating room.
+
+
+Invalid Clinic:
+  ERROR - Invalid clinic name in line ERR,Lady,Gaga,999
+
+
+Plastic Surgery Clinic:
+  FROM CSV - Bugs Bunny Plastic Surgery Clinic
+
+  FROM CSV - Beyonce Knowles Plastic Surgery Clinic
+
+  FROM CSV - Britney Spears Plastic Surgery Clinic
+
+  ERROR - Invalid SSN in line PSC,Popeye,,ERR
+
+  FROM CSV - Charlie Brown Plastic Surgery Clinic
+
+  FROM CSV - Drake  Plastic Surgery Clinic
+
+  FROM CSV - Rihanna  Plastic Surgery Clinic
+
+  Plastic Surgery Clinic Patient (Regular): Larry Lobster was added to the waiting room.
+
+  Plastic Surgery Clinic Patient (Critical): Mister Krabs was added to the waiting room.
+
+
+Pulmonary Clinic:
+  FROM CSV - Yosemite Sam Pulmonary Clinic
+
+  FROM CSV - Johnny Depp Pulmonary Clinic
+
+  FROM CSV - Lady Gaga Pulmonary Clinic
+
+  FROM CSV - Jackie Chan Pulmonary Clinic
+
+  FROM CSV - Mariah Carey Pulmonary Clinic
+
+  FROM CSV - Brad Pitt Pulmonary Clinic
+
+  FROM CSV - Will Smith Pulmonary Clinic
+
+  FROM CSV - Ariana Grande Pulmonary Clinic
+
+  FROM CSV - Justin Bieber Pulmonary Clinic
+
+  FROM CSV - Scooby Doo Pulmonary Clinic
+
+  ERROR - Pulmonary Clinic is full. Velma Dinkey can not be added.
+
+  ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
+
+
+Heart Clinic Regular Patient:  Betty Boop was taken to the operating room.
+
+Regular Patient Betty Boop was taken to the Heart Clinic operating room
+END OF DAY REPORT BY CLINIC:
+Heart Clinic:
+  FROM CSV - Bernie Sanders Heart Clinic
+
+  FROM CSV - Sean Connery Heart Clinic
+
+  FROM CSV - Spongebob Squarepants Heart Clinic
+
+  FROM CSV - Betty Boop Heart Clinic
+
+  FROM CSV - Pink Panther Heart Clinic
+
+  FROM CSV - Jennifer Lopez Heart Clinic
+
+  FROM CSV - Donald Duck Heart Clinic
+
+  Heart Clinic Patient (Regular): Squidward Tentacles was added to the waiting room.
+
+  Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Sean Connery was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Spongebob Squarepants was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Betty Boop was taken to the operating room.
+
+
+Invalid Clinic:
+  ERROR - Invalid clinic name in line ERR,Lady,Gaga,999
+
+
+Plastic Surgery Clinic:
+  FROM CSV - Bugs Bunny Plastic Surgery Clinic
+
+  FROM CSV - Beyonce Knowles Plastic Surgery Clinic
+
+  FROM CSV - Britney Spears Plastic Surgery Clinic
+
+  ERROR - Invalid SSN in line PSC,Popeye,,ERR
+
+  FROM CSV - Charlie Brown Plastic Surgery Clinic
+
+  FROM CSV - Drake  Plastic Surgery Clinic
+
+  FROM CSV - Rihanna  Plastic Surgery Clinic
+
+  Plastic Surgery Clinic Patient (Regular): Larry Lobster was added to the waiting room.
+
+  Plastic Surgery Clinic Patient (Critical): Mister Krabs was added to the waiting room.
+
+
+Pulmonary Clinic:
+  FROM CSV - Yosemite Sam Pulmonary Clinic
+
+  FROM CSV - Johnny Depp Pulmonary Clinic
+
+  FROM CSV - Lady Gaga Pulmonary Clinic
+
+  FROM CSV - Jackie Chan Pulmonary Clinic
+
+  FROM CSV - Mariah Carey Pulmonary Clinic
+
+  FROM CSV - Brad Pitt Pulmonary Clinic
+
+  FROM CSV - Will Smith Pulmonary Clinic
+
+  FROM CSV - Ariana Grande Pulmonary Clinic
+
+  FROM CSV - Justin Bieber Pulmonary Clinic
+
+  FROM CSV - Scooby Doo Pulmonary Clinic
+
+  ERROR - Pulmonary Clinic is full. Velma Dinkey can not be added.
+
+  ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
+
+
 
 ================== PROGRAM EXITED =====================
 END OF DAY REPORT BY CLINIC:
 Heart Clinic:
-  Regular Patient: Bernie Sanders [SSN: 002]
-  Regular Patient: Sean Connery [SSN: 007]
-  Regular Patient: Spongebob Squarepants [SSN: 008]
-  Regular Patient: Betty Boop [SSN: 009]
-  Regular Patient: Pink Panther [SSN: 014]
-  Regular Patient: Jennifer Lopez [SSN: 017]
-  Regular Patient: Donald Duck [SSN: 019]
-  Regular Patient: MISTER KRABS [SSN: 2333]
+  FROM CSV - Bernie Sanders Heart Clinic
+
+  FROM CSV - Sean Connery Heart Clinic
+
+  FROM CSV - Spongebob Squarepants Heart Clinic
+
+  FROM CSV - Betty Boop Heart Clinic
+
+  FROM CSV - Pink Panther Heart Clinic
+
+  FROM CSV - Jennifer Lopez Heart Clinic
+
+  FROM CSV - Donald Duck Heart Clinic
+
+  Heart Clinic Patient (Regular): Squidward Tentacles was added to the waiting room.
+
+  Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Sean Connery was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Spongebob Squarepants was taken to the operating room.
+
+  Heart Clinic Regular Patient:  Betty Boop was taken to the operating room.
+
+
+Invalid Clinic:
+  ERROR - Invalid clinic name in line ERR,Lady,Gaga,999
+
 
 Plastic Surgery Clinic:
-  Regular Patient: Bugs Bunny [SSN: 003]
-  Regular Patient: Beyonce Knowles [SSN: 006]
-  Regular Patient: Britney Spears [SSN: 021]
-  Regular Patient: Charlie Brown [SSN: 015]
-  Regular Patient: Drake  [SSN: 016]
-  Regular Patient: Rihanna  [SSN: 020]
-  Regular Patient: Plastic KRABS [SSN: 0053]
+  FROM CSV - Bugs Bunny Plastic Surgery Clinic
+
+  FROM CSV - Beyonce Knowles Plastic Surgery Clinic
+
+  FROM CSV - Britney Spears Plastic Surgery Clinic
+
+  ERROR - Invalid SSN in line PSC,Popeye,,ERR
+
+  FROM CSV - Charlie Brown Plastic Surgery Clinic
+
+  FROM CSV - Drake  Plastic Surgery Clinic
+
+  FROM CSV - Rihanna  Plastic Surgery Clinic
+
+  Plastic Surgery Clinic Patient (Regular): Larry Lobster was added to the waiting room.
+
+  Plastic Surgery Clinic Patient (Critical): Mister Krabs was added to the waiting room.
+
 
 Pulmonary Clinic:
-  Regular Patient: Yosemite Sam [SSN: 001]
-  Regular Patient: Johnny Depp [SSN: 004]
-  Regular Patient: Lady Gaga [SSN: 005]
-  Regular Patient: Jackie Chan [SSN: 010]
-  Regular Patient: Mariah Carey [SSN: 011]
-  Regular Patient: Brad Pitt [SSN: 012]
-  Regular Patient: Will Smith [SSN: 013]
-  Regular Patient: Ariana Grande [SSN: 016]
-  Regular Patient: Justin Bieber [SSN: 018]
-  Regular Patient: Scooby Doo [SSN: 111]
+  FROM CSV - Yosemite Sam Pulmonary Clinic
+
+  FROM CSV - Johnny Depp Pulmonary Clinic
+
+  FROM CSV - Lady Gaga Pulmonary Clinic
+
+  FROM CSV - Jackie Chan Pulmonary Clinic
+
+  FROM CSV - Mariah Carey Pulmonary Clinic
+
+  FROM CSV - Brad Pitt Pulmonary Clinic
+
+  FROM CSV - Will Smith Pulmonary Clinic
+
+  FROM CSV - Ariana Grande Pulmonary Clinic
+
+  FROM CSV - Justin Bieber Pulmonary Clinic
+
+  FROM CSV - Scooby Doo Pulmonary Clinic
+
+  ERROR - Pulmonary Clinic is full. Velma Dinkey can not be added.
+
+  ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
+
 
