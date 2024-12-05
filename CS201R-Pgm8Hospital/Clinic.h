@@ -37,6 +37,13 @@ public:
     // Parameterized constructor
     Clinic(const string& name);
 
+
+    // Keep track of patients added for end-of-day report
+   // vector<Patient> patientsAdded;
+
+    void logEndOfDayReport(ofstream& transFile);
+
+
     void addNewPatient(const string& clinicName, ofstream& transFile);    
     void addCriticalPatient(const string& clinicName, ofstream& transFile);
     void displayQueue(const string& clinicName, ofstream& transFile) const;
