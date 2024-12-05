@@ -40,7 +40,7 @@ int main() {
 
     cout << "Processing complete. Check transactions.txt for results." << endl;
 
-    menu1(transactionFile);
+    menu1("", transactionFile);
     transactionFile.close();
     return 0;
 }

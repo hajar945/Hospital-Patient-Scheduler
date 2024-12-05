@@ -29,6 +29,7 @@ private:
     string clinicName;
     queue<Patient> patientQueue;
 
+
 public:
     // Default constructor
     Clinic();
@@ -38,7 +39,7 @@ public:
 
     void addNewPatient(const string& clinicName, ofstream& transFile);    
     void addCriticalPatient(const string& clinicName, ofstream& transFile);
-    void displayQueue(const string& clinicName) const;
+    void displayQueue(const string& clinicName, ofstream& transFile) const;
     void operatePatient(const string& clinicName, ofstream& transFile);
     void cancelPatient(ofstream& transFile, const string& clinicName, const map<string, Clinic*>& allClinics);
 };

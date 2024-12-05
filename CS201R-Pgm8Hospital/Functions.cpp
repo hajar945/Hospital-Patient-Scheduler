@@ -70,20 +70,26 @@ void logTransaction(ofstream& transFile, const string& message) {
 
     // Now print the patients grouped by clinic
     for (auto& clinic : clinicPatients) { // Loop through each clinic in the clinicPatients map
+       // string clinicName, firstName, lastName, SSN;
+
+      //  string fullClinicName = convertClinicName(clinicName);
+
         string clinicName = clinic.first;
 
         transFile << "\n" << clinicName << " END OF DAY REPORT:\n";
+        transFile << "Clinic Name: " << clinicName << endl;
+
         transFile << "Clinic Patient's size: " << clinic.second.size() << endl;
-        transFile << "Clinic's size: " << clinicPatients.size() << endl;
+        transFile << "Number of Clinics: " << clinicPatients.size() << endl;
 
         for (auto& p : clinic.second) {
             if (p.isCritical) {
-                transFile << clinicName << " Patient (Critical): " << p.firstName << " " << p.lastName
+                transFile << p.clinicName << " Patient (Critical): " << p.firstName << " " << p.lastName
                     << " was added to the waiting room.\n";
 
             }
             else {
-                transFile << clinicName << " Patient (Regular): " << p.firstName << " " << p.lastName
+                transFile << p.clinicName << " Patient (Regular): " << p.firstName << " " << p.lastName
                     << " was added to the waiting room.\n";
             }
         }
@@ -440,13 +446,21 @@ void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const 
 }
 
 // Function to display the queue for a specific clinic
-void Clinic::displayQueue(const string& clinicName) const {
+void Clinic::displayQueue(const string& clinicName, ofstream& transFile) const {
     cout << "\nListing all patients in the " << clinicName << " queue.\n";
     cout << left << setw(25) << "CLINIC"
         << setw(25) << "NAME"
         << setw(15) << "SSN"
         << setw(10) << "STATUS" << endl;
     cout << string(70, '-') << endl;
+
+
+    transFile << "\nListing all patients in the " << clinicName << " queue.\n";
+    transFile << left << setw(25) << "CLINIC"
+        << setw(25) << "NAME"
+        << setw(15) << "SSN"
+        << setw(10) << "STATUS" << endl;
+    transFile << string(70, '-') << endl;
 
     bool found = false;
 
@@ -462,6 +476,11 @@ void Clinic::displayQueue(const string& clinicName) const {
                 << setw(25) << (p.firstName + " " + p.lastName)
                 << setw(15) << p.SSN
                 << setw(10) << "Critical" << endl;
+
+            transFile << left << setw(25) << p.clinicName
+                << setw(25) << (p.firstName + " " + p.lastName)
+                << setw(15) << p.SSN
+                << setw(10) << "Critical" << endl;
         }
     }
 
@@ -474,6 +493,12 @@ void Clinic::displayQueue(const string& clinicName) const {
         if (p.clinicName == clinicName) {
             found = true;
             cout << left << setw(25) << p.clinicName
+                << setw(25) << (p.firstName + " " + p.lastName)
+                << setw(15) << p.SSN
+                << setw(10) << "Regular" << endl;
+
+
+            transFile << left << setw(25) << p.clinicName
                 << setw(25) << (p.firstName + " " + p.lastName)
                 << setw(15) << p.SSN
                 << setw(10) << "Regular" << endl;
@@ -498,11 +523,16 @@ void displayClinicMenu() {
     std::cout << "Please enter the clinic of interest: ";
 }
 
-void menu1(ofstream& transactionFile) {
+void menu1(const string& clinicName, ofstream& transactionFile) {
     int choice;
     while (true) {
+
+        //void displayQueue(const string & clinicName, ofstream & transFile);
+
         displayClinicMenu();
         cin >> choice;
+        Clinic clinic; // Create an instance of Clinic class
+
 
         // Check if the input is valid
         if (cin.fail()) {
@@ -535,6 +565,8 @@ void menu1(ofstream& transactionFile) {
 
             cout << "\nExiting the program..." << endl;
             logTransaction(transactionFile, ""); //outside while loop to avoid repition of reading CSV
+            
+            clinic.displayQueue(clinicName, transactionFile);  // Use the improved displayQueue function
 
 
             transactionFile.flush();  // Ensure all data is written
@@ -610,7 +642,7 @@ void menu2(const string& clinicName, ofstream& transactionFile) {
         }
         case 5: {
             // List patients
-            clinic.displayQueue(clinicName);  // Use the improved displayQueue function
+            clinic.displayQueue(clinicName, transactionFile);  // Use the improved displayQueue function
             break;
         }
 
