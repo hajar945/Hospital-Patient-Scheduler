@@ -43,7 +43,8 @@ public:
    // vector<Patient> patientsAdded;
 
     void logEndOfDayReport(ofstream& transFile);
-
+    void logRemainingPatients(ofstream& transFile);
+    void processEndOfDay();
 
     void addNewPatient(const string& clinicName, ofstream& transFile);    
     void addCriticalPatient(const string& clinicName, ofstream& transFile);

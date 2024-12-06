@@ -1,7 +1,5 @@
 #include "Functions.h"
 #include "Clinic.h"
-
-
 #include <sstream>
 #include <fstream> 
 #include <algorithm>
@@ -15,12 +13,11 @@
 using namespace std;
 
 vector<string> actionLog; // Stores all actions for end-of-day reporting
-
+map<string, vector<Patient>> remainingPatients; // Tracks patients left in queues by clinic.
 // Action log grouped by clinic name
 map<string, vector<string>> actionLogGrouped;
 
 vector<Patient> patientsAdded;
-
 
 // Sample global queue for storing patients
 queue<Patient> patients;
@@ -29,12 +26,14 @@ queue<Patient> regularPatients;   // Regular patients
 
 
 // Function to convert clinic abbreviations to full names
-string convertClinicName(const string& abbreviation) {
-    if (abbreviation == "PC") return "Pulmonary Clinic";
-    if (abbreviation == "HC") return "Heart Clinic";
-    if (abbreviation == "PSC") return "Plastic Surgery Clinic";
+string convertClinicName(const string& clinicIdentifier) {
+    // Handle abbreviations
+    if (clinicIdentifier == "HC" || clinicIdentifier == "Heart Clinic") return "Heart Clinic";
+    if (clinicIdentifier == "PC" || clinicIdentifier == "Pulmonary Clinic") return "Pulmonary Clinic";
+    if (clinicIdentifier == "PSC" || clinicIdentifier == "Plastic Surgery Clinic") return "Plastic Surgery Clinic";
     return "Invalid Clinic"; // Handle invalid clinic names
 }
+
 
 // Function to check if SSN is numeric
 bool isNumeric(const string& ssn) {
@@ -57,30 +56,70 @@ void logTransaction(ofstream& transFile, const string& message) {
 
 }
 void Clinic::logEndOfDayReport(ofstream& transFile) {
-    transFile << "END OF DAY REPORT BY CLINIC:\n";
+    transFile << "END OF DAY REPORT BY CLINIC:\n\n";
 
+    // Ensure all remaining patients are logged
+    logRemainingPatients(transFile);
     if (actionLogGrouped.empty()) {
         transFile << "No transactions occurred today.\n";
         return;
     }
 
-    // Iterate through clinics and write their respective logs
     for (const auto& clinicEntry : actionLogGrouped) {
         const string& clinicName = clinicEntry.first;
         const vector<string>& logMessages = clinicEntry.second;
-
-        transFile << clinicName << ":\n"; // Group by clinic name
-
+        transFile << clinicName << " End of Day Report:\n";
         for (const string& logMessage : logMessages) {
-            transFile << "  " << logMessage << endl; // Write log messages for the clinic
+            transFile << "  " << logMessage << endl;
         }
+        // Output the remaining patients correctly for the current clinic
+        transFile << "\n\nRemaining patients in " << clinicName << ": " << remainingPatients[clinicName].size() << endl;
 
-        transFile << endl; // Separate clinic groups
+        // Add remaining patients
+        if (!remainingPatients[clinicName].empty()) {
+            transFile << "\n  Rescheduled Patients:\n"; // Add label for clarity
+            for (const Patient& patient : remainingPatients[clinicName]) {
+                transFile << "    " << patient.firstName << " " << patient.lastName << " was rescheduled.\n";
+            }
+        }
+       // logRemainingPatients(transFile);
+        transFile << endl;
     }
 
-    transFile.flush(); // Ensure everything is written
+    transFile.flush();
 }
 
+void Clinic::logRemainingPatients(ofstream& transFile) {
+    while (!criticalPatients.empty()) {
+        Patient patient = criticalPatients.front();
+        criticalPatients.pop();
+
+        cout << "Processing critical patient: " << patient.firstName << " " << patient.lastName
+            << " for clinic: " << patient.clinicName << endl;
+
+        string fullClinicName = convertClinicName(patient.clinicName);
+        cout << "Converted clinic name: " << fullClinicName << endl;
+
+        string message = fullClinicName + " Patient: " + patient.firstName + " " + patient.lastName + " was scheduled for tomorrow.\n";
+        actionLogGrouped[fullClinicName].push_back(message);
+        remainingPatients[fullClinicName].push_back(patient);
+    }
+
+    while (!regularPatients.empty()) {
+        Patient patient = regularPatients.front();
+        regularPatients.pop();
+
+        cout << "Processing regular patient: " << patient.firstName << " " << patient.lastName
+            << " for clinic: " << patient.clinicName << endl;
+
+        string fullClinicName = convertClinicName(patient.clinicName);
+        cout << "Converted clinic name: " << fullClinicName << endl;
+
+        string message = fullClinicName + " Patient: " + patient.firstName + " " + patient.lastName + " was scheduled for tomorrow.\n";
+        actionLogGrouped[fullClinicName].push_back(message);
+        remainingPatients[fullClinicName].push_back(patient);
+    }
+}
 
 
 
@@ -141,9 +180,10 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
         regularPatients.push(patient);
 
 
-        string message = "FROM CSV - " + firstName + " " + lastName + " " + fullClinicName + "\n";
+        string message = fullClinicName + " Patient (Regular): " + firstName + " " + lastName + " was added to the waiting room.\n";
         actionLogGrouped[fullClinicName].push_back(message); // Log by clinic name
         transFile << message << endl;
+
 
         if (fullClinicName == "Heart Clinic") heartCount++;
         else if (fullClinicName == "Pulmonary Clinic") pulmonaryCount++;
@@ -156,7 +196,6 @@ queue<Patient> processPatients(const string& inputFile, ofstream& transFile) {
     file.close();
     return patients; // Return successfully processed patients
 }
-
 
 // Function to add a new patient to the queue
 void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
@@ -184,8 +223,6 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
         transFile << message << endl;
         return;
     }
-
-
 
     string firstName, lastName, SSN;
     cout << "Enter First Name: ";
@@ -224,7 +261,6 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
     // Log the transaction
     transFile << "SUCCESS: Added new patient - " << firstName << " " << lastName << " SSN: " << SSN << endl;
 
-
     // Confirm patient information
     cout << "\nPatient Added: " << firstName << " " << lastName << " [" << SSN << "] to " << clinicName << endl;
     cout << "\nPress any key to return to the clinic menu...";
@@ -232,12 +268,8 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
     cin.get();
 }
 
-
-
 // Function to add a critical patient to the critical queue
 void Clinic::addCriticalPatient(const string& clinicName, ofstream& transFile) {
-    // ofstream transFile(transactionFile, ios::trunc);
-
      // Count the number of patients in the specified clinic
     int heartCount = 0, pulmonaryCount = 0, plasticSurgeryCount = 0;
     const int maxCapacity = 10;
@@ -370,7 +402,6 @@ void Clinic::operatePatient(const string& clinicName, ofstream& transFile) {
         transFile << message << endl;
 
     }
-    logEndOfDayReport(transFile);
 
 }
 
@@ -505,8 +536,6 @@ void Clinic::displayQueue(const string& clinicName, ofstream& transFile) const {
         cout << "\nNo patients found for the specified clinic.\n";
     }
     
-
-
     cout << "\nPress any key to return to the clinic menu...";
     cin.ignore();
     cin.get();
@@ -526,8 +555,6 @@ void menu1(const string& clinicName, ofstream& transactionFile) {
     Clinic clinic; // Create an instance of Clinic class
 
     while (true) {
-
-        //void displayQueue(const string & clinicName, ofstream & transFile);
 
         displayClinicMenu();
         cin >> choice;
