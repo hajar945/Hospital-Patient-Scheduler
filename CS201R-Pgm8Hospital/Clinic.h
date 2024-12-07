@@ -44,13 +44,14 @@ public:
 
     void logEndOfDayReport(ofstream& transFile);
     void logRemainingPatients(ofstream& transFile);
-    void processEndOfDay();
+    void saveRescheduledPatientsToCSV(const string& filename);
 
     void addNewPatient(const string& clinicName, ofstream& transFile);    
     void addCriticalPatient(const string& clinicName, ofstream& transFile);
     void displayQueue(const string& clinicName, ofstream& transFile) const;
     void operatePatient(const string& clinicName, ofstream& transFile);
     void cancelPatient(ofstream& transFile, const string& clinicName, const map<string, Clinic*>& allClinics);
+  //  void cancelPatient(ofstream& transFile);
 };
 
 #endif

@@ -133,6 +133,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="patient.csv" />
+    <None Include="rescheduled_patients.csv" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Clinic.h" />

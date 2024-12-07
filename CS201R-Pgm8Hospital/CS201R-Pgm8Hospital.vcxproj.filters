@@ -29,6 +29,9 @@
     <None Include="patient.csv">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="rescheduled_patients.csv">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Functions.h">

@@ -7,7 +7,6 @@
 
 #include "Functions.h"
 #include "Clinic.h"
-
 #include <sstream>
 #include <algorithm>
 #include <iostream>
@@ -19,27 +18,13 @@
 using namespace std;
 
 int main() {
-    
 
     ofstream transactionFile;
     transactionFile.open("transaction.txt", ios_base::out); // Reset the file on each run
   
-
     // Get successfully processed patients
     queue<Patient> patients = processPatients("patient.csv", transactionFile);
-
-    // Print patient details
-    queue<Patient> tempQueue = patients;  // Make a copy of the queue for iteration
-    while (!tempQueue.empty()) {
-        const Patient& p = tempQueue.front();  // Access the patient at the front
-        cout << "Clinic: " << p.clinicName
-            << ", Name: " << p.firstName << " " << p.lastName
-            << ", SSN: " << p.SSN << endl;
-        tempQueue.pop();  // Pop from the temporary queue, not the original
-    }
-
-    cout << "Processing complete. Check transactions.txt for results." << endl;
-
+   
     menu1("", transactionFile);
     transactionFile.close();
     return 0;
