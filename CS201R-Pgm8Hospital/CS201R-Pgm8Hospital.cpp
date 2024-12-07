@@ -2,7 +2,7 @@
 //NAME: Hajar Wilkes
 //DATE: Dec. 4, 2024
 //CS201R PROF. GLADBACH
-
+// Aid from ChatGPT with numerous tweaks and adjustments
  
 
 #include "Functions.h"

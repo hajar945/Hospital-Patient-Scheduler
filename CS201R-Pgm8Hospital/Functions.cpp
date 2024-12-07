@@ -234,8 +234,6 @@ void Clinic::addNewPatient(const string& clinicName, ofstream& transFile) {
     // Validate SSN
     if (!isNumeric(SSN)) {
         cout << "ERROR: Invalid SSN. SSN must be numeric. Operation canceled." << endl;
-        string message = "ERROR - Invalid SSN. SSN must be numeric. Operation canceled.\n";
-        actionLogGrouped[clinicName].push_back(message); // Log by clinic name
         return;
     }
 
@@ -474,8 +472,8 @@ void Clinic::cancelPatient(ofstream& transFile, const string& clinicName, const 
 
     }
     else {
-        cout << "No patients found in " << clinicName << " to cancel.\n";
-        string message = "No patients found in " + clinicName + " to cancel.\n";
+        cout << "ERROR " << clinicName << ": Unable to find patient: " << SSN << " in the waiting room.\n"; 
+        string message = "ERROR " + clinicName + ": Unable to find patient: " + SSN + " in the waiting room.\n";
         actionLogGrouped[clinicName].push_back(message); // Log by clinic name
        
     }
