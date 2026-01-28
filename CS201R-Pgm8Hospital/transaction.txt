@@ -16,43 +16,19 @@ Heart Clinic End of Day Report:
 
   Heart Clinic Patient (Regular): Donald Duck was added to the waiting room.
 
-  Heart Clinic Patient (Regular): Bubba Wubba was added to the waiting room.
+  Heart Clinic Patient: Bernie Sanders was added to the schedule for tomorrow.
 
-  Heart Clinic Patient (Critical): Taylor Swift was added to the waiting room.
+  Heart Clinic Patient: Sean Connery was added to the schedule for tomorrow.
 
-  Heart Clinic Patient (Critical): Patrick Mahomes was added to the waiting room.
+  Heart Clinic Patient: Spongebob Squarepants was added to the schedule for tomorrow.
 
-  Heart Clinic Critical Patient:  Taylor Swift was taken to the operating room.
+  Heart Clinic Patient: Betty Boop was added to the schedule for tomorrow.
 
-  ERROR Heart Clinic: Unable to find patient: 10 in the waiting room.
+  Heart Clinic Patient: Pink Panther was added to the schedule for tomorrow.
 
-  Heart Clinic Patient:  Jennifer Lopez was removed from the waiting list.
+  Heart Clinic Patient: Jennifer Lopez was added to the schedule for tomorrow.
 
-  Heart Clinic Critical Patient:  Patrick Mahomes was taken to the operating room.
-
-  Heart Clinic Regular Patient:  Bernie Sanders was taken to the operating room.
-
-  Heart Clinic Regular Patient:  Sean Connery was taken to the operating room.
-
-  Heart Clinic Regular Patient:  Spongebob Squarepants was taken to the operating room.
-
-  Heart Clinic Regular Patient:  Betty Boop was taken to the operating room.
-
-  Heart Clinic Patient:  Pink Panther was removed from the waiting list.
-
-  Heart Clinic Regular Patient:  Donald Duck was taken to the operating room.
-
-  Heart Clinic Regular Patient:  Bubba Wubba was taken to the operating room.
-
-  No patients found in Heart Clinic for operation.
-
-  Heart Clinic Patient (Regular): Fred Flinstone was added to the waiting room.
-
-  Heart Clinic Patient (Critical): Barney Rubble was added to the waiting room.
-
-  Heart Clinic Patient: Barney Rubble was added to the schedule for tomorrow.
-
-  Heart Clinic Patient: Fred Flinstone was added to the schedule for tomorrow.
+  Heart Clinic Patient: Donald Duck was added to the schedule for tomorrow.
 
 
 Invalid Clinic End of Day Report:
@@ -74,13 +50,7 @@ Plastic Surgery Clinic End of Day Report:
 
   Plastic Surgery Clinic Patient (Regular): Rihanna  was added to the waiting room.
 
-  Plastic Surgery Clinic Patient (Critical): Wiley Coyote was added to the waiting room.
-
-  Plastic Surgery Clinic Patient:  Wiley Coyote was removed from the waiting list.
-
-  Plastic Surgery Clinic Regular Patient:  Bugs Bunny was taken to the operating room.
-
-  Plastic Surgery Clinic Patient:  Rihanna  was removed from the waiting list.
+  Plastic Surgery Clinic Patient: Bugs Bunny was added to the schedule for tomorrow.
 
   Plastic Surgery Clinic Patient: Beyonce Knowles was added to the schedule for tomorrow.
 
@@ -89,6 +59,8 @@ Plastic Surgery Clinic End of Day Report:
   Plastic Surgery Clinic Patient: Charlie Brown was added to the schedule for tomorrow.
 
   Plastic Surgery Clinic Patient: Drake  was added to the schedule for tomorrow.
+
+  Plastic Surgery Clinic Patient: Rihanna  was added to the schedule for tomorrow.
 
 
 Pulmonary Clinic End of Day Report:
@@ -116,25 +88,13 @@ Pulmonary Clinic End of Day Report:
 
   ERROR - Pulmonary Clinic is full. Patrick Star can not be added.
 
-  ERROR - Pulmonary Clinic is full.
+  Pulmonary Clinic Patient: Yosemite Sam was added to the schedule for tomorrow.
 
-  Pulmonary Clinic Regular Patient:  Yosemite Sam was taken to the operating room.
+  Pulmonary Clinic Patient: Johnny Depp was added to the schedule for tomorrow.
 
-  Pulmonary Clinic Patient:  Scooby Doo was removed from the waiting list.
+  Pulmonary Clinic Patient: Lady Gaga was added to the schedule for tomorrow.
 
-  Pulmonary Clinic Patient (Regular): Jimmy Fallon was added to the waiting room.
-
-  Pulmonary Clinic Patient (Critical): Betty Rubble was added to the waiting room.
-
-  ERROR: Pulmonary Clinic is full. Cannot add more patients.
-
-  Pulmonary Clinic Critical Patient:  Betty Rubble was taken to the operating room.
-
-  Pulmonary Clinic Regular Patient:  Johnny Depp was taken to the operating room.
-
-  Pulmonary Clinic Regular Patient:  Lady Gaga was taken to the operating room.
-
-  Pulmonary Clinic Regular Patient:  Jackie Chan was taken to the operating room.
+  Pulmonary Clinic Patient: Jackie Chan was added to the schedule for tomorrow.
 
   Pulmonary Clinic Patient: Mariah Carey was added to the schedule for tomorrow.
 
@@ -146,6 +106,6 @@ Pulmonary Clinic End of Day Report:
 
   Pulmonary Clinic Patient: Justin Bieber was added to the schedule for tomorrow.
 
-  Pulmonary Clinic Patient: Jimmy Fallon was added to the schedule for tomorrow.
+  Pulmonary Clinic Patient: Scooby Doo was added to the schedule for tomorrow.
 
 
